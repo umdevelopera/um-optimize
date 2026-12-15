@@ -1,4 +1,12 @@
 <?php
+/**
+ * Class um_ext\um_optimize\admin\Settings_Color
+ *
+ * Extends settings. Adds the "Color" tab to wp-admin > Ultimate Member > Settings > Appearance.
+ *
+ * @package um_ext\um_optimize\admin
+ */
+
 namespace um_ext\um_optimize\admin;
 
 defined( 'ABSPATH' ) || exit;
@@ -7,8 +15,7 @@ if ( class_exists( 'um_ext\um_optimize\admin\Settings_Color' ) ) {
 }
 
 /**
- * Extends settings.
- * Adds the "Color" tab to wp-admin > Ultimate Member > Settings > Appearance.
+ * Class um_ext\um_optimize\admin\Settings_Color
  *
  * Get an instance this way: UM()->Optimize()->admin()->settings_color()
  *
@@ -16,16 +23,15 @@ if ( class_exists( 'um_ext\um_optimize\admin\Settings_Color' ) ) {
  */
 class Settings_Color {
 
-
 	/**
-	 * Admin constructor.
+	 * Class constructor.
 	 */
 	public function __construct() {
 		// Settings.
 		add_filter( 'um_settings_structure', array( $this, 'extend_settings' ) );
 
 		// Custom fields in setttings.
-		add_filter( 'um_render_field_type_color_actions', array( $this, 'render_color_actions' ), 10, 4 );
+		add_filter( 'um_render_field_type_color_actions', array( $this, 'render_color_actions' ), 10, 2 );
 
 		// Actions.
 		add_action( 'admin_action_um_optimize_color_export', array( $this, 'action_export' ) );
@@ -37,7 +43,6 @@ class Settings_Color {
 		add_filter( 'um_settings_save', array( $this, 'action_save' ) );
 	}
 
-
 	/**
 	 * Handle the "Export colors" action.
 	 */
@@ -45,20 +50,14 @@ class Settings_Color {
 		check_admin_referer( 'um_optimize_color_export', 'nonce' );
 
 		$colors = UM()->Optimize()->setup()->get_default_colors();
-		foreach( $colors as $option => &$value ) {
+		foreach ( $colors as $option => &$value ) {
 			if ( UM()->options()->get( $option ) ) {
 				$value = sanitize_hex_color( UM()->options()->get( $option ) );
 			}
 		}
 
 		$time = wp_date( 'Y-m-d H-i' );
-		$site = untrailingslashit( strtr(
-			site_url(),
-			array(
-				'http://'  => '',
-				'https://' => '',
-			)
-		) );
+		$site = get_bloginfo( 'name' );
 		$data = array(
 			'name'    => 'Custom colors for Ultimate Member',
 			'site'    => $site,
@@ -81,12 +80,11 @@ class Settings_Color {
 
 		$levels = ob_get_level();
 		for ( $i = 0; $i < $levels; $i++ ) {
-			@ob_end_clean();
+			ob_end_clean();
 		}
 
-		exit( $json );
+		exit( wp_json_encode( $data ) );
 	}
-
 
 	/**
 	 * Handle the "Import colors" action.
@@ -98,29 +96,38 @@ class Settings_Color {
 
 		check_admin_referer( 'um-settings-nonce', '__umnonce' );
 
-		if ( "application/json" !== $_FILES['colorsjson']['type'] ) {
-			$redirect_url = admin_url( 'admin.php?page=um_options&tab=appearance&section=color&update=um_optimize_color_import_err' );
+		$error_url   = 'admin.php?page=um_options&tab=appearance&section=color&update=um_optimize_color_import_err';
+		$success_url = 'admin.php?page=um_options&tab=appearance&section=color&update=um_optimize_color_import';
+
+		if ( empty( $_FILES['colorsjson']['tmp_name'] ) || empty( $_FILES['colorsjson']['type'] ) || 'application/json' !== $_FILES['colorsjson']['type'] ) {
+			$redirect_url = admin_url( $error_url );
 		} else {
-			$assoc = array( 'associative' => true );
-			$json  = wp_json_file_decode( $_FILES['colorsjson']['tmp_name'], $assoc );
+			$tmp_name = sanitize_text_field( $_FILES['colorsjson']['tmp_name'] );
+			$json     = wp_json_file_decode(
+				$tmp_name,
+				array(
+					'associative' => true,
+				)
+			);
+
 			if ( ! is_array( $json ) || ! array_key_exists( 'options', $json ) ) {
-				$redirect_url = admin_url( 'admin.php?page=um_options&tab=appearance&section=color&update=um_optimize_color_import_err' );
+				$redirect_url = admin_url( $error_url );
 			} else {
 				$colors  = UM()->Optimize()->setup()->get_default_colors();
 				$options = get_option( 'um_options', array() );
-				foreach( $colors as $option => $value ) {
+				foreach ( $colors as $option => $value ) {
 					if ( array_key_exists( $option, $json['options'] ) ) {
 						$options[ $option ] = sanitize_hex_color( $json['options'][ $option ] );
 					}
 				}
 				update_option( 'um_options', $options );
-				$redirect_url = admin_url( 'admin.php?page=um_options&tab=appearance&section=color&update=um_optimize_color_import' );
+				$redirect_url = admin_url( $success_url );
 			}
 		}
 
-		exit( wp_safe_redirect( $redirect_url ) );
+		wp_safe_redirect( $redirect_url );
+		exit;
 	}
-
 
 	/**
 	 * Handle the "Reset colors" action.
@@ -131,19 +138,23 @@ class Settings_Color {
 		UM()->Optimize()->setup()->set_default_colors();
 
 		$redirect_url = admin_url( 'admin.php?page=um_options&tab=appearance&section=color&update=um_optimize_color_reset' );
-		exit( wp_safe_redirect( $redirect_url ) );
-	}
 
+		wp_safe_redirect( $redirect_url );
+		exit;
+	}
 
 	/**
 	 * Execute on settings save.
+	 *
+	 * Hooked: um_settings_save - 10
 	 */
-	public function action_save( $settings ) {
+	public function action_save() {
+		check_admin_referer( 'um-settings-nonce', '__umnonce' );
+
 		if ( isset( $_REQUEST['section'] ) && 'color' === sanitize_key( wp_unslash( $_REQUEST['section'] ) ) ) {
 			UM()->Optimize()->setup()->generate_variables_file();
 		}
 	}
-
 
 	/**
 	 * Add custom admin notice after the "Reset colors" action.
@@ -167,7 +178,6 @@ class Settings_Color {
 		}
 		return $messages;
 	}
-
 
 	/**
 	 * Add fields to the page
@@ -193,19 +203,16 @@ class Settings_Color {
 		return $settings;
 	}
 
-
 	/**
 	 * Render field type "mailchimp_api_key"
 	 *
 	 * @hook   um_render_field_type_mailchimp_api_key
 	 *
-	 * @param  string $html        A field output html.
-	 * @param  array  $data        A field data.
-	 * @param  array  $form_data   A form data.
-	 * @param  object $admin_form  A form object.
+	 * @param  string $html A field output html.
+	 * @param  array  $data A field data.
 	 * @return string
 	 */
-	public function render_color_actions( $html, $data, $form_data, $admin_form ) {
+	public function render_color_actions( $html, $data ) {
 		if ( empty( $data['id'] ) ) {
 			return false;
 		}
@@ -230,11 +237,11 @@ class Settings_Color {
 		?>
 <div style="background: #f6f7f7; border: 1px solid #c3c4c7; padding: 15px;">
 	<a class="button" id="um_optimize_color_reset" href="<?php echo esc_attr( $reset_link ); ?>"
-		 title="<?php esc_attr_e( 'Restore default colors', 'um-optimize' ); ?>">
+		title="<?php esc_attr_e( 'Restore default colors', 'um-optimize' ); ?>">
 		<?php esc_html_e( 'Reset colors', 'um-optimize' ); ?>
 	</a>
 	<a class="button" id="um_optimize_color_export" href="<?php echo esc_attr( $export_link ); ?>" download
-		 title="<?php esc_attr_e( 'Save colors to the file', 'um-optimize' ); ?>">
+		title="<?php esc_attr_e( 'Save colors to the file', 'um-optimize' ); ?>">
 		<?php esc_html_e( 'Export colors', 'um-optimize' ); ?>
 	</a>
 	<button class="button" id="um_optimize_color_import" type="submit" formenctype="multipart/form-data" name="um_optimize_color_import" value="1" disabled
@@ -266,7 +273,6 @@ class Settings_Color {
 		return ob_get_clean();
 	}
 
-
 	/**
 	 * Section "Colors".
 	 *
@@ -281,10 +287,10 @@ class Settings_Color {
 				'label' => __( 'Tools', 'um-optimize' ),
 			),
 			array(
-				'id'          => 'um_optimize_color',
-				'type'        => 'checkbox',
-				'label'       => __( 'Enable custom colors', 'um-optimize' ),
-				'description' => __( 'I wish to customize Ultimate Member colors.', 'um-optimize' ),
+				'id'             => 'um_optimize_color',
+				'type'           => 'checkbox',
+				'label'          => __( 'Enable custom colors', 'um-optimize' ),
+				'checkbox_label' => __( 'I wish to customize Ultimate Member colors.', 'um-optimize' ),
 			),
 		);
 
@@ -294,7 +300,6 @@ class Settings_Color {
 			'fields'      => $fields,
 		);
 	}
-
 
 	/**
 	 * Section "Links and buttons".
@@ -352,7 +357,6 @@ class Settings_Color {
 		);
 	}
 
-
 	/**
 	 * Section "Common".
 	 *
@@ -403,7 +407,6 @@ class Settings_Color {
 			'fields' => $fields,
 		);
 	}
-
 
 	/**
 	 * Section "Fields and filters".
@@ -456,7 +459,6 @@ class Settings_Color {
 		);
 	}
 
-
 	/**
 	 * Section "Profile menu".
 	 *
@@ -492,5 +494,4 @@ class Settings_Color {
 			'fields' => $fields,
 		);
 	}
-
 }

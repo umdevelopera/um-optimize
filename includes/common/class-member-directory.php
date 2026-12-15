@@ -1,4 +1,12 @@
 <?php
+/**
+ * Class um_ext\um_optimize\common\Member_Directory
+ *
+ * Optimize member directories.
+ *
+ * @package um_ext\um_optimize\common
+ */
+
 namespace um_ext\um_optimize\common;
 
 defined( 'ABSPATH' ) || exit;
@@ -7,14 +15,13 @@ if ( class_exists( 'um_ext\um_optimize\common\Member_Directory' ) ) {
 }
 
 /**
- * Optimize member directories.
+ * Class um_ext\um_optimize\common\Member_Directory
  *
  * Get an instance this way: UM()->Optimize()->ajax()->member_directory()
  *
  * @package um_ext\um_optimize\common
  */
 class Member_Directory {
-
 
 	/**
 	 * Class constructor
@@ -26,7 +33,6 @@ class Member_Directory {
 		// Member directory with the custom table for usermeta.
 		add_filter( 'um_query_args_filter_global_meta', array( $this, 'handle_filter_meta_sql' ), 10, 6 );
 	}
-
 
 	/**
 	 * Filters SQL clauses to be appended to a main query.
@@ -52,12 +58,13 @@ class Member_Directory {
 	 *     @type string $where SQL fragment to append to the main WHERE clause.
 	 * }
 	 */
-	public function get_meta_sql ( $sql, $queries, $type, $primary_table, $primary_id_column, $context ) {
+	public function get_meta_sql( $sql, $queries, $type, $primary_table, $primary_id_column, $context ) {
 		if ( defined( 'DOING_AJAX' ) && DOING_AJAX
 			&& UM()->options()->get( 'members_page' )
 			&& UM()->options()->get( 'um_optimize_members' )
 			&& 'user' === $type
-			&& isset( $_POST['action'] ) && 'um_get_members' === $_POST['action'] ) {
+			&& isset( $_POST['directory_id'] )
+			&& check_ajax_referer( 'um-directory-' . sanitize_key( $_POST['directory_id'] ), false, false ) ) {
 
 			$sql_um = UM()->Optimize()->query()->get_meta_sql( $sql, $queries, $type, $primary_table, $primary_id_column, $context );
 
@@ -65,7 +72,6 @@ class Member_Directory {
 		}
 		return $sql;
 	}
-
 
 	/**
 	 * Changes SQL clauses for filtering members in the Member Directory.
@@ -79,18 +85,21 @@ class Member_Directory {
 	 * @param string $field        Meta Key of the field.
 	 * @param mixed  $value        Value(s) of the field.
 	 * @param string $filter_type  Filter type.
-	 * @param bool   $is_default
+	 * @param bool   $is_default   Is default filter.
 	 *
 	 * @return bool
 	 */
-	public function handle_filter_meta_sql ( $skip_default, $um_mdm, $field, $value, $filter_type, $is_default ) {
+	public function handle_filter_meta_sql( $skip_default, $um_mdm, $field, $value, $filter_type, $is_default ) {
 		global $wpdb;
 
-		if (  defined( 'DOING_AJAX' ) && DOING_AJAX
+		if ( defined( 'DOING_AJAX' ) && DOING_AJAX
+			&& UM()->options()->get( 'members_page' )
 			&& UM()->options()->get( 'um_optimize_members' )
-			&& false === $skip_default ) {
+			&& false === $skip_default
+			&& isset( $_POST['directory_id'] )
+			&& check_ajax_referer( 'um-directory-' . sanitize_key( $_POST['directory_id'] ), false, false ) ) {
 
-			$alias        = $wpdb->prepare( '%i', 'umm_' . $field );
+			$alias        = 'umm_' . $field;
 			$skip_default = true;
 
 			switch ( $filter_type ) {
@@ -104,13 +113,19 @@ class Member_Directory {
 					$value   = apply_filters( 'um_members_directory_filter_text_meta_value', trim( stripslashes( $value ) ), $field );
 
 					$um_mdm->joins[] = $wpdb->prepare(
-						"INNER JOIN {$wpdb->prefix}um_metadata AS {$alias} ON ( {$alias}.user_id = u.ID AND {$alias}.um_key = %s )",
+						'INNER JOIN %i AS %i ON ( %i.user_id = u.ID AND %i.um_key = %s )',
+						$wpdb->prefix . 'um_metadata',
+						$alias,
+						$alias,
+						$alias,
 						$field
 					);
 
 					$um_mdm->where_clauses[] = $wpdb->prepare(
-						"{$alias}.um_key = %s AND {$alias}.um_value {$compare} %s",
+						"%i.um_key = %s AND %i.um_value {$compare} %s",
+						$alias,
 						$field,
+						$alias,
 						$value
 					);
 
@@ -128,23 +143,44 @@ class Member_Directory {
 					foreach ( $value as $single_val ) {
 						$single_val = trim( stripslashes( $single_val ) );
 
-						$values_array[] = $wpdb->prepare( "{$alias}.um_value = %s", $single_val );
-						$values_array[] = $wpdb->prepare( "{$alias}.um_value LIKE %s", '%"' . $single_val . '"%' );
-						$values_array[] = $wpdb->prepare( "{$alias}.um_value LIKE %s", '%' . serialize( (string) $single_val ) . '%' );
+						$values_array[] = $wpdb->prepare(
+							'%i.um_value = %s',
+							$alias,
+							$single_val
+						);
+						$values_array[] = $wpdb->prepare(
+							'%i.um_value LIKE %s',
+							$alias,
+							'%' . $single_val . '%'
+						);
+						$values_array[] = $wpdb->prepare(
+							'%i.um_value LIKE %s',
+							$alias,
+							'%' . serialize( (string) $single_val ) . '%'
+						);
 
 						if ( is_numeric( $single_val ) ) {
-							$values_array[] = $wpdb->prepare( "{$alias}.um_value LIKE %s", '%' . serialize( (int) $single_val ) . '%' );
+							$values_array[] = $wpdb->prepare(
+								'%i.um_value LIKE %s',
+								$alias,
+								'%' . serialize( (int) $single_val ) . '%'
+							);
 						}
 					}
 					$values = implode( ' OR ', $values_array );
 
 					$um_mdm->joins[] = $wpdb->prepare(
-						"INNER JOIN {$wpdb->prefix}um_metadata AS {$alias} ON ( {$alias}.user_id = u.ID AND {$alias}.um_key = %s )",
+						'INNER JOIN %i AS %i ON ( %i.user_id = u.ID AND %i.um_key = %s )',
+						$wpdb->prefix . 'um_metadata',
+						$alias,
+						$alias,
+						$alias,
 						$field
 					);
 
 					$um_mdm->where_clauses[] = $wpdb->prepare(
-						"( {$alias}.um_key = %s AND ( {$values} ) )",
+						"( %i.um_key = %s AND ( {$values} ) )",
+						$alias,
 						$field
 					);
 
@@ -158,13 +194,19 @@ class Member_Directory {
 					$max = max( $value );
 
 					$um_mdm->joins[] = $wpdb->prepare(
-						"INNER JOIN {$wpdb->prefix}um_metadata AS {$alias} ON ( {$alias}.user_id = u.ID AND {$alias}.um_key = %s )",
+						'INNER JOIN %i AS %i ON ( %i.user_id = u.ID AND %i.um_key = %s )',
+						$wpdb->prefix . 'um_metadata',
+						$alias,
+						$alias,
+						$alias,
 						$field
 					);
 
 					$um_mdm->where_clauses[] = $wpdb->prepare(
-						"( {$alias}.um_key = %s AND {$alias}.um_value BETWEEN %d AND %d )",
+						'( %i.um_key = %s AND %i.um_value BETWEEN %d AND %d )',
+						$alias,
 						$field,
+						$alias,
 						$min,
 						$max
 					);
@@ -187,19 +229,25 @@ class Member_Directory {
 						}
 					}
 
-					$from_time = (int) min( $value ) + ( $offset * HOUR_IN_SECONDS ); // client time zone offset
-					$to_time   = (int) max( $value ) + ( $offset * HOUR_IN_SECONDS ) + DAY_IN_SECONDS - 1; // time 23:59
-					$from_date = date( 'Y/m/d', $from_time );
-					$to_date   = date( 'Y/m/d', $to_time );
+					$from_time = (int) min( $value ) + ( $offset * HOUR_IN_SECONDS );
+					$to_time   = (int) max( $value ) + ( $offset * HOUR_IN_SECONDS ) + DAY_IN_SECONDS - 1;
+					$from_date = gmdate( 'Y/m/d', $from_time );
+					$to_date   = gmdate( 'Y/m/d', $to_time );
 
 					$um_mdm->joins[] = $wpdb->prepare(
-						"INNER JOIN {$wpdb->prefix}um_metadata AS {$alias} ON ( {$alias}.user_id = u.ID AND {$alias}.um_key = %s )",
+						'INNER JOIN %i AS %i ON ( %i.user_id = u.ID AND %i.um_key = %s )',
+						$wpdb->prefix . 'um_metadata',
+						$alias,
+						$alias,
+						$alias,
 						$field
 					);
 
 					$um_mdm->where_clauses[] = $wpdb->prepare(
-						"( {$alias}.um_key = %s AND {$alias}.um_value BETWEEN %s AND %s )",
+						'( %i.um_key = %s AND %i.um_value BETWEEN %s AND %s )',
+						$alias,
 						$field,
+						$alias,
 						$from_date,
 						$to_date
 					);
@@ -210,22 +258,29 @@ class Member_Directory {
 					break;
 
 				case 'timepicker':
-
 					$um_mdm->joins[] = $wpdb->prepare(
-						"INNER JOIN {$wpdb->prefix}um_metadata AS {$alias} ON ( {$alias}.user_id = u.ID AND {$alias}.um_key = %s )",
+						'INNER JOIN %i AS %i ON ( %i.user_id = u.ID AND %i.um_key = %s )',
+						$wpdb->prefix . 'um_metadata',
+						$alias,
+						$alias,
+						$alias,
 						$field
 					);
 
 					if ( $value[0] === $value[1] ) {
 						$um_mdm->where_clauses[] = $wpdb->prepare(
-							"( {$alias}.um_key = %s AND {$alias}.um_value = %s )",
+							'( %i.um_key = %s AND %i.um_value = %s )',
+							$alias,
 							$field,
+							$alias,
 							$value[0]
 						);
 					} else {
 						$um_mdm->where_clauses[] = $wpdb->prepare(
-							"( {$alias}.um_key = %s AND CAST( {$alias}.um_value AS TIME ) BETWEEN %s AND %s )",
+							'( %i.um_key = %s AND CAST( %i.um_value AS TIME ) BETWEEN %s AND %s )',
+							$alias,
 							$field,
+							$alias,
 							$value[0],
 							$value[1]
 						);
@@ -240,5 +295,4 @@ class Member_Directory {
 
 		return $skip_default;
 	}
-
 }

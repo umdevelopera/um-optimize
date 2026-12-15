@@ -1,4 +1,12 @@
 <?php
+/**
+ * Class um_ext\um_optimize\admin\Init
+ *
+ * Admin features.
+ *
+ * @package um_ext\um_optimize\admin
+ */
+
 namespace um_ext\um_optimize\admin;
 
 defined( 'ABSPATH' ) || exit;
@@ -7,7 +15,7 @@ if ( class_exists( 'um_ext\um_optimize\admin\Init' ) ) {
 }
 
 /**
- * Admin features.
+ * Class um_ext\um_optimize\admin\Init
  *
  * Get an instance this way: UM()->Optimize()->admin()
  *
@@ -15,43 +23,39 @@ if ( class_exists( 'um_ext\um_optimize\admin\Init' ) ) {
  */
 class Init {
 
-
 	/**
-	 * Admin constructor.
+	 * Class constructor.
 	 */
 	public function __construct() {
 		$this->settings_color();
 		$this->settings_optimize();
 	}
 
-
 	/**
 	 * Extends settings.
 	 * Adds the "Color" tab.
 	 *
-	 * @return um_ext\um_optimize\admin\Settings_Color
+	 * @return Settings_Color
 	 */
 	public function settings_color() {
-		if ( empty( UM()->classes['um_optimize_settings_color'] ) ) {
+		if ( empty( UM()->classes['um_ext\um_optimize\admin\Settings_Color'] ) ) {
 			require_once UM_OPTIMIZE_PATH . 'includes/admin/class-settings-color.php';
-			UM()->classes['um_optimize_settings_color'] = new Settings_Color();
+			UM()->classes['um_ext\um_optimize\admin\Settings_Color'] = new Settings_Color();
 		}
-		return UM()->classes['um_optimize_settings_color'];
+		return UM()->classes['um_ext\um_optimize\admin\Settings_Color'];
 	}
-
 
 	/**
 	 * Extends settings.
 	 * Adds the "Optimize" tab.
 	 *
-	 * @return um_ext\um_optimize\admin\Settings_Optimize
+	 * @return Settings_Optimize
 	 */
 	public function settings_optimize() {
-		if ( empty( UM()->classes['um_optimize_settings_optimize'] ) ) {
+		if ( empty( UM()->classes['um_ext\um_optimize\admin\Settings_Optimizee'] ) ) {
 			require_once UM_OPTIMIZE_PATH . 'includes/admin/class-settings-optimize.php';
-			UM()->classes['um_optimize_settings_optimize'] = new Settings_Optimize();
+			UM()->classes['um_ext\um_optimize\admin\Settings_Optimizee'] = new Settings_Optimize();
 		}
-		return UM()->classes['um_optimize_settings_optimize'];
+		return UM()->classes['um_ext\um_optimize\admin\Settings_Optimizee'];
 	}
-
 }

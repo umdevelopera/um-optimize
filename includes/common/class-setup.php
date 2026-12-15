@@ -1,4 +1,12 @@
 <?php
+/**
+ * Class um_ext\um_optimize\common\Setup
+ *
+ * Actions on installation.
+ *
+ * @package um_ext\um_optimize\common
+ */
+
 namespace um_ext\um_optimize\common;
 
 defined( 'ABSPATH' ) || exit;
@@ -7,7 +15,7 @@ if ( class_exists( 'um_ext\um_optimize\common\Setup' ) ) {
 }
 
 /**
- * Actions on installation.
+ * Class um_ext\um_optimize\common\Setup
  *
  * Get an instance this way: UM()->Optimize()->setup()
  *
@@ -71,7 +79,6 @@ class Setup {
 		'.um-user-tags-wdgt',
 	);
 
-
 	/**
 	 * Default settings.
 	 *
@@ -92,10 +99,8 @@ class Setup {
 		'um_optimize_photos'           => 0,
 		'um_optimize_reviews'          => 0,
 		'um_optimize_profile_tabs'     => 0,
-		'um_optimize_profile_ajax'     => 0,
 		'um_optimize_color'            => 0,
 	);
-
 
 	/**
 	 * Generate CSS file with variables.
@@ -107,8 +112,8 @@ class Setup {
 		$colors = $this->get_default_colors();
 		$scopes = apply_filters( 'um_optimize_color_scopes', $this->scopes );
 
-		$content =  implode( ',', $scopes ) . '{' . PHP_EOL;
-		foreach( $colors as $option => $value ) {
+		$content = implode( ',', $scopes ) . '{' . PHP_EOL;
+		foreach ( $colors as $option => $value ) {
 			if ( UM()->options()->get( $option ) ) {
 				$val = sanitize_hex_color( UM()->options()->get( $option ) );
 				$var = strtr(
@@ -122,6 +127,7 @@ class Setup {
 						'_'                 => '-',
 					)
 				);
+
 				$content .= '--' . $var . ':' . $val . ';' . PHP_EOL;
 			}
 		}
@@ -138,7 +144,6 @@ class Setup {
 		return $path;
 	}
 
-
 	/**
 	 * Get an URL to the CSS file with variables.
 	 *
@@ -148,7 +153,6 @@ class Setup {
 		$this->get_variables_file_path();
 		return UM()->uploader()->get_upload_base_url() . 'um_optimize/' . self::FILENAME;
 	}
-
 
 	/**
 	 * Get a path to the CSS file with variables.
@@ -163,14 +167,12 @@ class Setup {
 		return $path;
 	}
 
-
 	/**
 	 * Get default colors.
 	 */
 	public function get_default_colors() {
 		return self::COLORS;
 	}
-
 
 	/**
 	 * Set default colors.
@@ -181,7 +183,6 @@ class Setup {
 		update_option( 'um_options', $options_new );
 		update_option( 'um_optimize_color', wp_date( 'Y-m-d' ) );
 	}
-
 
 	/**
 	 * Set default settings.
@@ -196,7 +197,6 @@ class Setup {
 		update_option( 'um_options', $options );
 	}
 
-
 	/**
 	 * Run on activation.
 	 */
@@ -206,5 +206,4 @@ class Setup {
 			$this->set_default_colors();
 		}
 	}
-
 }

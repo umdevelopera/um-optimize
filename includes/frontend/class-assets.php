@@ -1,5 +1,7 @@
 <?php
 /**
+ * Class um_ext\um_optimize\frontend\Assets
+ *
  * Optimize assets.
  *  - Dequeue Ultimate Member CSS and JS files on pages without UM components.
  *  - Combine Ultimate Member CSS and JS files on pages with UM components.
@@ -15,7 +17,7 @@ if ( class_exists( 'um_ext\um_optimize\frontend\Assets' ) ) {
 }
 
 /**
- * Optimize assets.
+ * Class um_ext\um_optimize\frontend\Assets
  *
  * Get an instance this way: UM()->Optimize()->frontend()->assets()
  *
@@ -111,7 +113,6 @@ class Assets {
 		add_action( 'wp_print_scripts', array( $this, 'optimize_scripts' ), 10 );
 	}
 
-
 	/**
 	 * Check whether the page has Ultimate Member shortcode
 	 *
@@ -128,16 +129,16 @@ class Assets {
 		return $post_content;
 	}
 
-
 	/**
 	 * Check whether the page has Ultimate Member form
 	 *
 	 * @param array $args Form arguments.
 	 */
 	public function check_um_form( $args ) {
-		$this->has_um_form = true;
+		if ( isset( $args['form_id'] ) ) {
+			$this->has_um_form = true;
+		}
 	}
-
 
 	/**
 	 * Check whether the page has Ultimate Member widget.
@@ -149,7 +150,6 @@ class Assets {
 			$this->has_um_widget = true;
 		}
 	}
-
 
 	/**
 	 * Combine Ultimate Member CSS and JS files
@@ -186,7 +186,6 @@ class Assets {
 		$this->done[ $ext ]  = array_unique( array_merge( $this->done[ $ext ], array_keys( $um_dependencies_new ) ) );
 		$this->wp_dependencies->dequeue( $this->done[ $ext ] );
 	}
-
 
 	/**
 	 * Dequeue Ultimate Member CSS and JS files
@@ -228,7 +227,6 @@ class Assets {
 			}
 		}
 	}
-
 
 	/**
 	 * Get or create combined file.
@@ -318,7 +316,6 @@ class Assets {
 		return compact( 'deps', 'data', 'handle', 'path', 'src', 'version' );
 	}
 
-
 	/**
 	 * Get UM dependencies by queued dependencies.
 	 *
@@ -384,7 +381,6 @@ class Assets {
 		}
 	}
 
-
 	/**
 	 * Get an array of post types added by Ultimate Member and its extensions
 	 *
@@ -412,7 +408,6 @@ class Assets {
 		);
 		return apply_filters( 'um_optimize_post_types', $um_post_types );
 	}
-
 
 	/**
 	 * Get an array of shortcodes added by Ultimate Member and its extensions
@@ -488,7 +483,6 @@ class Assets {
 		return apply_filters( 'um_optimize_shortcodes', $um_shortcodes );
 	}
 
-
 	/**
 	 * Detect UM elements on the page
 	 *
@@ -523,7 +517,6 @@ class Assets {
 
 		return false;
 	}
-
 
 	/**
 	 * Detect UM files
@@ -560,7 +553,6 @@ class Assets {
 		return false;
 	}
 
-
 	/**
 	 * Optimize loading of Ultimate Member CSS and JS files
 	 *
@@ -570,7 +562,6 @@ class Assets {
 		$this->optimize_styles();
 		$this->optimize_scripts();
 	}
-
 
 	/**
 	 * Optimize JS files loading.
@@ -586,7 +577,6 @@ class Assets {
 		}
 	}
 
-
 	/**
 	 * Optimize CSS files loading.
 	 *
@@ -600,7 +590,6 @@ class Assets {
 			$this->combine_assets( 'css' );
 		}
 	}
-
 
 	/**
 	 * Modify file content before combining
@@ -661,7 +650,6 @@ class Assets {
 
 		return apply_filters( 'um_optimize_file_content', $filecontent, $dependency );
 	}
-
 
 	/**
 	 * Sets true if footer scripts are printing.

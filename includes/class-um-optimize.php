@@ -1,8 +1,16 @@
 <?php
+/**
+ * Class UM_Optimize
+ *
+ * The main class of the "Ultimate Member - Optimize and Color" plugin.
+ *
+ * @package um_ext\um_optimize
+ */
+
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Class UM_Optimize inits the extension.
+ * Class UM_Optimize
  *
  * Get an instance this way: UM()->Optimize()
  *
@@ -10,14 +18,12 @@ defined( 'ABSPATH' ) || exit;
  */
 class UM_Optimize {
 
-
 	/**
 	 * An instance of the class.
 	 *
 	 * @var UM_Optimize
 	 */
 	private static $instance;
-
 
 	/**
 	 * Creates an instance of the class.
@@ -31,9 +37,8 @@ class UM_Optimize {
 		return self::$instance;
 	}
 
-
 	/**
-	 * Class constructor
+	 * Class constructor.
 	 */
 	public function __construct() {
 
@@ -56,20 +61,18 @@ class UM_Optimize {
 		add_action( 'um_twicedaily_scheduled_events', array( $this, 'clear_files' ), 20 );
 	}
 
-
 	/**
 	 * Admin features.
 	 *
 	 * @return um_ext\um_optimize\admin\Init
 	 */
 	public function admin() {
-		if ( empty( UM()->classes['um_optimize_admin'] ) ) {
+		if ( empty( UM()->classes['um_ext\um_optimize\admin\Init'] ) ) {
 			require_once UM_OPTIMIZE_PATH . 'includes/admin/class-init.php';
-			UM()->classes['um_optimize_admin'] = new um_ext\um_optimize\admin\Init();
+			UM()->classes['um_ext\um_optimize\admin\Init'] = new um_ext\um_optimize\admin\Init();
 		}
-		return UM()->classes['um_optimize_admin'];
+		return UM()->classes['um_ext\um_optimize\admin\Init'];
 	}
-
 
 	/**
 	 * AJAX handlers.
@@ -77,13 +80,12 @@ class UM_Optimize {
 	 * @return um_ext\um_optimize\common\AJAX
 	 */
 	public function ajax() {
-		if ( empty( UM()->classes['um_optimize_ajax'] ) ) {
+		if ( empty( UM()->classes['um_ext\um_optimize\common\AJAX'] ) ) {
 			require_once UM_OPTIMIZE_PATH . 'includes/common/class-ajax.php';
-			UM()->classes['um_optimize_ajax'] = new um_ext\um_optimize\common\AJAX();
+			UM()->classes['um_ext\um_optimize\common\AJAX'] = new um_ext\um_optimize\common\AJAX();
 		}
-		return UM()->classes['um_optimize_ajax'];
+		return UM()->classes['um_ext\um_optimize\common\AJAX'];
 	}
-
 
 	/**
 	 * Front-end features.
@@ -91,13 +93,12 @@ class UM_Optimize {
 	 * @return um_ext\um_optimize\frontend\Init
 	 */
 	public function frontend() {
-		if ( empty( UM()->classes['um_optimize_frontend'] ) ) {
+		if ( empty( UM()->classes['um_ext\um_optimize\frontend\Init'] ) ) {
 			require_once UM_OPTIMIZE_PATH . 'includes/frontend/class-init.php';
-			UM()->classes['um_optimize_frontend'] = new um_ext\um_optimize\frontend\Init();
+			UM()->classes['um_ext\um_optimize\frontend\Init'] = new um_ext\um_optimize\frontend\Init();
 		}
-		return UM()->classes['um_optimize_frontend'];
+		return UM()->classes['um_ext\um_optimize\frontend\Init'];
 	}
-
 
 	/**
 	 * Optimize images.
@@ -105,13 +106,12 @@ class UM_Optimize {
 	 * @return um_ext\um_optimize\common\Images
 	 */
 	public function images() {
-		if ( empty( UM()->classes['um_optimize_images'] ) ) {
+		if ( empty( UM()->classes['um_ext\um_optimize\common\Images'] ) ) {
 			require_once UM_OPTIMIZE_PATH . 'includes/common/class-images.php';
-			UM()->classes['um_optimize_images'] = new um_ext\um_optimize\common\Images();
+			UM()->classes['um_ext\um_optimize\common\Images'] = new um_ext\um_optimize\common\Images();
 		}
-		return UM()->classes['um_optimize_images'];
+		return UM()->classes['um_ext\um_optimize\common\Images'];
 	}
-
 
 	/**
 	 * Integration with other extensions.
@@ -119,13 +119,12 @@ class UM_Optimize {
 	 * @return um_ext\um_optimize\integrations\Init
 	 */
 	public function integrations() {
-		if ( empty( UM()->classes['um_optimize_integrations'] ) ) {
+		if ( empty( UM()->classes['um_ext\um_optimize\integrations\Init'] ) ) {
 			require_once UM_OPTIMIZE_PATH . 'includes/integrations/class-init.php';
-			UM()->classes['um_optimize_integrations'] = new um_ext\um_optimize\integrations\Init();
+			UM()->classes['um_ext\um_optimize\integrations\Init'] = new um_ext\um_optimize\integrations\Init();
 		}
-		return UM()->classes['um_optimize_integrations'];
+		return UM()->classes['um_ext\um_optimize\integrations\Init'];
 	}
-
 
 	/**
 	 * Optimize queries.
@@ -133,13 +132,12 @@ class UM_Optimize {
 	 * @return um_ext\um_optimize\common\Query
 	 */
 	public function query() {
-		if ( empty( UM()->classes['um_optimize_query'] ) ) {
+		if ( empty( UM()->classes['um_ext\um_optimize\common\Query'] ) ) {
 			require_once UM_OPTIMIZE_PATH . 'includes/common/class-query.php';
-			UM()->classes['um_optimize_query'] = new um_ext\um_optimize\common\Query();
+			UM()->classes['um_ext\um_optimize\common\Query'] = new um_ext\um_optimize\common\Query();
 		}
-		return UM()->classes['um_optimize_query'];
+		return UM()->classes['um_ext\um_optimize\common\Query'];
 	}
-
 
 	/**
 	 * Actions on installation.
@@ -147,13 +145,12 @@ class UM_Optimize {
 	 * @return um_ext\um_optimize\common\Setup
 	 */
 	public function setup() {
-		if ( empty( UM()->classes['um_optimize_setup'] ) ) {
+		if ( empty( UM()->classes['um_ext\um_optimize\common\Setup'] ) ) {
 			require_once UM_OPTIMIZE_PATH . 'includes/common/class-setup.php';
-			UM()->classes['um_optimize_setup'] = new um_ext\um_optimize\common\Setup();
+			UM()->classes['um_ext\um_optimize\common\Setup'] = new um_ext\um_optimize\common\Setup();
 		}
-		return UM()->classes['um_optimize_setup'];
+		return UM()->classes['um_ext\um_optimize\common\Setup'];
 	}
-
 
 	/**
 	 * Remove outdated combined files.
@@ -175,5 +172,4 @@ class UM_Optimize {
 		}
 		return $i;
 	}
-
 }

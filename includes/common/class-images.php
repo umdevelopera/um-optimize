@@ -1,4 +1,12 @@
 <?php
+/**
+ * Class um_ext\um_optimize\common\Images
+ *
+ * Optimize images.
+ *
+ * @package um_ext\um_optimize\common
+ */
+
 namespace um_ext\um_optimize\common;
 
 defined( 'ABSPATH' ) || exit;
@@ -7,14 +15,13 @@ if ( class_exists( 'um_ext\um_optimize\common\Images' ) ) {
 }
 
 /**
- * Optimize images.
+ * Class um_ext\um_optimize\common\Images
  *
  * Get an instance this way: UM()->Optimize()->images()
  *
  * @package um_ext\um_optimize\common
  */
 class Images {
-
 
 	/**
 	 * Class constructor.
@@ -30,20 +37,19 @@ class Images {
 		// Cover Photo caching.
 		$cover_photo_caching = UM()->options()->get( 'um_optimize_cover_photo' );
 		if ( $cover_photo_caching ) {
-			add_filter( 'um_user_cover_photo_uri__filter', array( $this, 'cover_photo_uri' ), 10, 3 );
+			add_filter( 'um_user_cover_photo_uri__filter', array( $this, 'cover_photo_uri' ), 10, 2 );
 		}
 
 		// Cover Photo size in directory.
 		$cover_photo_size = UM()->options()->get( 'um_optimize_cover_photo_size' );
 		if ( $cover_photo_size && is_numeric( $cover_photo_size ) ) {
 			if ( UM()->options()->get( 'member_directory_own_table' ) ) {
-				add_action( 'um_members_after_user_name', array( $this, 'cover_photo_size_meta' ), 10, 2 );
+				add_action( 'um_members_after_user_name', array( $this, 'cover_photo_size_meta' ) );
 			} else {
-				add_filter( 'um_member_directory_cover_image_size', array( $this, 'cover_photo_size' ), 10, 2 );
+				add_filter( 'um_member_directory_cover_image_size', array( $this, 'cover_photo_size' ) );
 			}
 		}
 	}
-
 
 	/**
 	 * Change Profile Photo cache time.
@@ -75,7 +81,6 @@ class Images {
 		return $cache_time;
 	}
 
-
 	/**
 	 * Change Cover Photo cache time.
 	 *
@@ -87,10 +92,9 @@ class Images {
 	 *
 	 * @param string $cover_uri  Cover photo URL.
 	 * @param bool   $is_default Default or not.
-	 * @param array  $attrs      Attributes.
 	 * @return string
 	 */
-	public function cover_photo_uri( $cover_uri, $is_default, $attrs ) {
+	public function cover_photo_uri( $cover_uri, $is_default ) {
 		if ( ! $is_default ) {
 			$image   = um_profile( 'cover_photo' );
 			$user_id = um_profile( 'ID' );
@@ -111,7 +115,6 @@ class Images {
 		return $cover_uri;
 	}
 
-
 	/**
 	 * Change Cover Photo size for the member directory.
 	 *
@@ -121,11 +124,10 @@ class Images {
 	 *
 	 * @since 1.4.0
 	 *
-	 * @param int   $cover_size     Cover photo size.
-	 * @param array $directory_data Directory settings.
+	 * @param int $cover_size Cover photo size.
 	 * @return int Cover photo size.
 	 */
-	public function cover_photo_size( $cover_size, $directory_data ) {
+	public function cover_photo_size( $cover_size ) {
 		if ( ! wp_is_mobile() ) {
 			$size = UM()->options()->get( 'um_optimize_cover_photo_size' );
 			if ( $size && is_numeric( $size ) ) {
@@ -134,7 +136,6 @@ class Images {
 		}
 		return $cover_size;
 	}
-
 
 	/**
 	 * Change Cover Photo size for the member directory.
@@ -146,11 +147,10 @@ class Images {
 	 * @since 1.2.0
 	 * @version 1.3.1 Fix for the UM v2.9.2 - used function wp_is_mobile()
 	 *
-	 * @param int   $user_id        User ID.
-	 * @param array $directory_data Directory settings.
+	 * @param int $user_id User ID.
 	 */
-	public function cover_photo_size_meta( $user_id, $directory_data ) {
-		if ( ! wp_is_mobile() ) {
+	public function cover_photo_size_meta( $user_id ) {
+		if ( ! wp_is_mobile() && $user_id ) {
 			UM()->member_directory()->cover_size = (int) UM()->options()->get( 'um_optimize_cover_photo_size' );
 		}
 	}

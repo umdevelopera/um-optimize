@@ -9,10 +9,10 @@
  * Domain Path: /languages
  *
  * Requires Plugins: ultimate-member
- * Requires at least: 6.5
+ * Requires at least: 7.0
  * Requires PHP: 7.4
- * UM version: 2.12.1
- * Version: 1.3.6
+ * UM version: 2.14.0
+ * Version: 1.4.0
  *
  * @package um_ext\um_optimize
  */

@@ -1,4 +1,12 @@
 <?php
+/**
+ * Class um_ext\um_optimize\admin\Settings_Optimize
+ *
+ * Extends settings. Adds the "Optimize" tab to wp-admin > Ultimate Member > Settings > General.
+ *
+ * @package um_ext\um_optimize\admin
+ */
+
 namespace um_ext\um_optimize\admin;
 
 defined( 'ABSPATH' ) || exit;
@@ -7,8 +15,7 @@ if ( class_exists( 'um_ext\um_optimize\admin\Settings_Optimize' ) ) {
 }
 
 /**
- * Extends settings.
- * Adds the "Optimize" tab to wp-admin > Ultimate Member > Settings > General.
+ * Class um_ext\um_optimize\admin\Settings_Optimize
  *
  * Get an instance this way: UM()->Optimize()->admin()->settings_optimize()
  *
@@ -16,14 +23,12 @@ if ( class_exists( 'um_ext\um_optimize\admin\Settings_Optimize' ) ) {
  */
 class Settings_Optimize {
 
-
 	/**
-	 * Admin constructor.
+	 * Class constructor.
 	 */
 	public function __construct() {
 		add_filter( 'um_settings_structure', array( $this, 'extend_settings' ) );
 	}
-
 
 	/**
 	 * Add fields to the page
@@ -52,7 +57,6 @@ class Settings_Optimize {
 		return $settings;
 	}
 
-
 	/**
 	 * Section "CSS and JS".
 	 *
@@ -62,28 +66,28 @@ class Settings_Optimize {
 
 		$fields = array(
 			array(
-				'id'          => 'um_optimize_css_dequeue',
-				'type'        => 'checkbox',
-				'label'       => __( 'Dequeue unused styles', 'um-optimize' ),
-				'description' => __( 'Dequeue CSS files on pages that do not have Ultimate Member components.', 'um-optimize' ),
+				'id'             => 'um_optimize_css_dequeue',
+				'type'           => 'checkbox',
+				'label'          => __( 'Dequeue unused styles', 'um-optimize' ),
+				'checkbox_label' => __( 'Dequeue CSS files on pages that do not have Ultimate Member components.', 'um-optimize' ),
 			),
 			array(
-				'id'          => 'um_optimize_js_dequeue',
-				'type'        => 'checkbox',
-				'label'       => __( 'Dequeue unused scripts', 'um-optimize' ),
-				'description' => __( 'Dequeue JS files on pages that do not have Ultimate Member components.', 'um-optimize' ),
+				'id'             => 'um_optimize_js_dequeue',
+				'type'           => 'checkbox',
+				'label'          => __( 'Dequeue unused scripts', 'um-optimize' ),
+				'checkbox_label' => __( 'Dequeue JS files on pages that do not have Ultimate Member components.', 'um-optimize' ),
 			),
 			array(
-				'id'          => 'um_optimize_css_combine',
-				'type'        => 'checkbox',
-				'label'       => __( 'Combine styles', 'um-optimize' ),
-				'description' => __( 'Combine CSS files queued by the Ultimate Member plugin and its extensions.', 'um-optimize' ),
+				'id'             => 'um_optimize_css_combine',
+				'type'           => 'checkbox',
+				'label'          => __( 'Combine styles', 'um-optimize' ),
+				'checkbox_label' => __( 'Combine CSS files queued by the Ultimate Member plugin and its extensions.', 'um-optimize' ),
 			),
 			array(
-				'id'          => 'um_optimize_js_combine',
-				'type'        => 'checkbox',
-				'label'       => __( 'Combine scripts', 'um-optimize' ),
-				'description' => __( 'Combine JS files queued by the Ultimate Member plugin and its extensions.', 'um-optimize' ),
+				'id'             => 'um_optimize_js_combine',
+				'type'           => 'checkbox',
+				'label'          => __( 'Combine scripts', 'um-optimize' ),
+				'checkbox_label' => __( 'Combine JS files queued by the Ultimate Member plugin and its extensions.', 'um-optimize' ),
 			),
 		);
 
@@ -96,7 +100,6 @@ class Settings_Optimize {
 		);
 	}
 
-
 	/**
 	 * Section "Images".
 	 *
@@ -108,25 +111,25 @@ class Settings_Optimize {
 
 		$fields = array(
 			array(
-				'id'          => 'um_optimize_profile_photo',
-				'type'        => 'checkbox',
-				'label'       => __( 'Profile Photo caching', 'um-optimize' ),
-				'description' => __( 'Allow using Profile Photo images from the browser cache.', 'um-optimize' ),
+				'id'             => 'um_optimize_profile_photo',
+				'type'           => 'checkbox',
+				'label'          => __( 'Profile Photo caching', 'um-optimize' ),
+				'checkbox_label' => __( 'Allow using Profile Photo images from the browser cache.', 'um-optimize' ),
 			),
 			array(
-				'id'          => 'um_optimize_cover_photo',
-				'type'        => 'checkbox',
-				'label'       => __( 'Cover Photo caching', 'um-optimize' ),
-				'description' => __( 'Allow using Cover Photo images from the browser cache.', 'um-optimize' ),
+				'id'             => 'um_optimize_cover_photo',
+				'type'           => 'checkbox',
+				'label'          => __( 'Cover Photo caching', 'um-optimize' ),
+				'checkbox_label' => __( 'Allow using Cover Photo images from the browser cache.', 'um-optimize' ),
 			),
 			array(
-				'id'          => 'um_optimize_cover_photo_size',
-				'type'        => 'select',
-				'size'        => 'small',
-				'label'       => __( 'Cover Photo size in directory', 'um-optimize' ),
-				'default'     => UM()->options()->get( 'profile_coversize' ),
-				'options'     => $sizes,
-				'description' => __( 'Select the size of the Cover Photo thumbnail for the member directory.', 'um-optimize' ),
+				'id'             => 'um_optimize_cover_photo_size',
+				'type'           => 'select',
+				'size'           => 'small',
+				'label'          => __( 'Cover Photo size in directory', 'um-optimize' ),
+				'default'        => UM()->options()->get( 'profile_coversize' ),
+				'options'        => $sizes,
+				'checkbox_label' => __( 'Select the size of the Cover Photo thumbnail for the member directory.', 'um-optimize' ),
 			),
 		);
 
@@ -139,7 +142,6 @@ class Settings_Optimize {
 		);
 	}
 
-
 	/**
 	 * Section "Profile".
 	 *
@@ -149,16 +151,10 @@ class Settings_Optimize {
 
 		$fields = array(
 			array(
-				'id'          => 'um_optimize_profile_tabs',
-				'type'        => 'checkbox',
-				'label'       => __( 'Profile Menu caching', 'um-optimize' ),
-				'description' => __( 'Enable profile menu data caching.', 'um-optimize' ),
-			),
-			array(
-				'id'          => 'um_optimize_profile_ajax',
-				'type'        => 'checkbox',
-				'label'       => __( 'Profile tab AJAX loading', 'um-optimize' ),
-				'description' => __( 'Enable loading profile tabs via AJAX.', 'um-optimize' ),
+				'id'             => 'um_optimize_profile_tabs',
+				'type'           => 'checkbox',
+				'label'          => __( 'Profile Menu caching', 'um-optimize' ),
+				'checkbox_label' => __( 'Enable profile menu data caching.', 'um-optimize' ),
 			),
 		);
 
@@ -166,13 +162,10 @@ class Settings_Optimize {
 			'title'       => __( 'Profile', 'um-optimize' ),
 			'description' => __( 'Ultimate Member triggers the `um_profile_tabs` and `um_user_profile_tabs` filters to build the profile menu. These filters may be triggered multiple times, slowing down the profile display.', 'um-optimize' )
 			. '<br>'
-			. __( 'The data returned by these filters can be cached to avoid repeating resource-intensive database queries.', 'um-optimize' )
-			. '<br>'
-			. __( 'Switching profile tabs reloads the entire page. Tab content can be loaded via AJAX to avoid reloading the entire page.', 'um-optimize' ),
+			. __( 'The data returned by these filters can be cached to avoid repeating resource-intensive database queries.', 'um-optimize' ),
 			'fields'      => $fields,
 		);
 	}
-
 
 	/**
 	 * Section "SQL queries".
@@ -185,50 +178,50 @@ class Settings_Optimize {
 
 		if ( UM()->options()->get( 'members_page' ) ) {
 			$fields[] = array(
-				'id'          => 'um_optimize_members',
-				'type'        => 'checkbox',
-				'label'       => __( 'Speed up member directories', 'um-optimize' ),
-				'description' => __( 'Optimize the SQL query that retrieves users for the member directory.', 'um-optimize' ),
+				'id'             => 'um_optimize_members',
+				'type'           => 'checkbox',
+				'label'          => __( 'Speed up member directories', 'um-optimize' ),
+				'checkbox_label' => __( 'Optimize the SQL query that retrieves users for the member directory.', 'um-optimize' ),
 			);
 		}
 		if ( defined( 'um_activity_version' ) ) {
 			$fields[] = array(
-				'id'          => 'um_optimize_activity',
-				'type'        => 'checkbox',
-				'label'       => __( 'Speed up Activity', 'um-optimize' ),
-				'description' => __( 'Optimize the SQL query that retrieves posts for the Social Activity extension.', 'um-optimize' ),
+				'id'             => 'um_optimize_activity',
+				'type'           => 'checkbox',
+				'label'          => __( 'Speed up Activity', 'um-optimize' ),
+				'checkbox_label' => __( 'Optimize the SQL query that retrieves posts for the Social Activity extension.', 'um-optimize' ),
 			);
 		}
 		if ( defined( 'um_groups_version' ) ) {
 			$fields[] = array(
-				'id'          => 'um_optimize_groups',
-				'type'        => 'checkbox',
-				'label'       => __( 'Speed up Groups', 'um-optimize' ),
-				'description' => __( 'Optimize the SQL query that retrieves posts for the Groups extension.', 'um-optimize' ),
+				'id'             => 'um_optimize_groups',
+				'type'           => 'checkbox',
+				'label'          => __( 'Speed up Groups', 'um-optimize' ),
+				'checkbox_label' => __( 'Optimize the SQL query that retrieves posts for the Groups extension.', 'um-optimize' ),
 			);
 		}
 		if ( defined( 'um_user_notes_version' ) ) {
 			$fields[] = array(
-				'id'          => 'um_optimize_notes',
-				'type'        => 'checkbox',
-				'label'       => __( 'Speed up Notes', 'um-optimize' ),
-				'description' => __( 'Optimize the SQL query that retrieves notes for the User Notes extension.', 'um-optimize' ),
+				'id'             => 'um_optimize_notes',
+				'type'           => 'checkbox',
+				'label'          => __( 'Speed up Notes', 'um-optimize' ),
+				'checkbox_label' => __( 'Optimize the SQL query that retrieves notes for the User Notes extension.', 'um-optimize' ),
 			);
 		}
 		if ( defined( 'um_user_photos_version' ) ) {
 			$fields[] = array(
-				'id'          => 'um_optimize_photos',
-				'type'        => 'checkbox',
-				'label'       => __( 'Speed up Photos', 'um-optimize' ),
-				'description' => __( 'Optimize the SQL query that retrieves albums for the User Photos extension.', 'um-optimize' ),
+				'id'             => 'um_optimize_photos',
+				'type'           => 'checkbox',
+				'label'          => __( 'Speed up Photos', 'um-optimize' ),
+				'checkbox_label' => __( 'Optimize the SQL query that retrieves albums for the User Photos extension.', 'um-optimize' ),
 			);
 		}
 		if ( defined( 'um_reviews_version' ) ) {
 			$fields[] = array(
-				'id'          => 'um_optimize_reviews',
-				'type'        => 'checkbox',
-				'label'       => __( 'Speed up Reviews', 'um-optimize' ),
-				'description' => __( 'Optimize the SQL query that retrieves reviews for the User Reviews extension.', 'um-optimize' ),
+				'id'             => 'um_optimize_reviews',
+				'type'           => 'checkbox',
+				'label'          => __( 'Speed up Reviews', 'um-optimize' ),
+				'checkbox_label' => __( 'Optimize the SQL query that retrieves reviews for the User Reviews extension.', 'um-optimize' ),
 			);
 		}
 

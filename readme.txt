@@ -7,15 +7,18 @@ Tags: ultimate member, optimize, assets, images
 License: GNU Version 3 or Any Later Version
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
-Requires at least: 6.5
-Tested up to: 6.9.1
+Requires at least: 7.0
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 1.4.0
+
 Requires UM core at least: 2.6.8
-Tested UM core up to: 2.11.2
-Stable tag: 1.3.5
+Tested with UM core up to: 2.14.3
 
 == Description ==
 
-Improves the performance of sites with Ultimate Member. Customize Ultimate Member colors.
+Improves the performance of sites with Ultimate Member.
+Customize Ultimate Member colors.
 
 = Key Features =
 
@@ -27,16 +30,21 @@ Improves the performance of sites with Ultimate Member. Customize Ultimate Membe
 
 = Documentation & Support =
 
-This is a free extension created for the community. The Ultimate Member team does not provide support for this extension.
-Open new issue in the GitHub repository if you are facing a problem or have a suggestion: https://github.com/umdevelopera/um-optimize/issues
+This is a free extension created for the community.
+The Ultimate Member team does not provide support for this extension.
+Open new issue in the GitHub repository if you are facing a problem or have a suggestion:
+https://github.com/umdevelopera/um-optimize/issues
 
-Documentation is the README section in the GitHub repository: https://github.com/umdevelopera/um-optimize
+Documentation is the README section in the GitHub repository:
+https://github.com/umdevelopera/um-optimize
 
 == Installation ==
 
-You can install this plugin from the ZIP file as any other plugin. Follow this instruction: https://wordpress.org/support/article/managing-plugins/#upload-via-wordpress-admin
+You can install this plugin from the ZIP file as any other plugin. Follow this instruction:
+https://wordpress.org/support/article/managing-plugins/#upload-via-wordpress-admin
 
-Download ZIP file from Google Drive. You can find download links here: https://github.com/umdevelopera/um-optimize?tab=readme-ov-file#installation
+Download ZIP file from GitHub or Google Drive. You can find download links here:
+https://github.com/umdevelopera/um-optimize/releases
 
 == Changelog ==
 

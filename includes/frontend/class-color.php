@@ -1,5 +1,7 @@
 <?php
 /**
+ * Class um_ext\um_optimize\frontend\Color
+ *
  * Customize Ultimate Member colors.
  *
  * @package um_ext\um_optimize\frontend
@@ -13,14 +15,13 @@ if ( class_exists( 'um_ext\um_optimize\frontend\Color' ) ) {
 }
 
 /**
- * Front-end features.
+ * Class um_ext\um_optimize\frontend\Color
  *
  * Get an instance this way: UM()->Optimize()->frontend()->color()
  *
  * @package um_ext\um_optimize\frontend
  */
 class Color {
-
 
 	/**
 	 * Class constructor.
@@ -31,7 +32,6 @@ class Color {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ), 5 );
 	}
 
-
 	/**
 	 * Enqueue styles.
 	 */
@@ -39,11 +39,6 @@ class Color {
 		if ( ! UM()->options()->get( 'um_optimize_color' ) ) {
 			return;
 		}
-
-		// TESTING.
-//		if ( defined( 'UM_SCRIPT_DEBUG') && UM_SCRIPT_DEBUG && WP_DEBUG && 29 === get_current_user_id() ) {
-//			return;
-//		}
 
 		$enqueue = UM()->frontend()->enqueue();
 		$suffix  = $enqueue::get_suffix();

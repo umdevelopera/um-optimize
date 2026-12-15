@@ -18,7 +18,7 @@ Improves the performance of sites with Ultimate Member. Customize Ultimate Membe
 
 Open git bash, navigate to the **plugins** folder and execute this command:
 
-`git clone --branch=main git@github.com:umdevelopera/um-optimize.git um-optimize`
+`git clone --branch=main https://github.com/umdevelopera/um-optimize.git um-optimize`
 
 Once the plugin is cloned, enter your site admin dashboard and go to _wp-admin > Plugins > Installed Plugins_. Find the "Ultimate Member - Optimize and Color" plugin and click the "Activate" link.
 
@@ -100,6 +100,8 @@ It is recommended to combine multiple Ultimate Member styles and scripts into on
 
 #### Images
 
+**Note:** Starting with version 2.15.0, these settings will be considered deprecated.
+
 Ultimate Member does not allow using Cover Photo and Profile Photo images from the browser cache.
 This approach is safe and secure, but it slows down rendering the member directory and pages with Ultimate Member components.
 It is recommended to allow using images from the browser cache.
@@ -131,17 +133,15 @@ It is recommended to enable SQL queries optimization to get posts and members fa
 This is a free extension created for the community. The Ultimate Member team does not provide support for this extension.
 Open new [issue](https://github.com/umdevelopera/um-optimize/issues) if you are facing a problem or have a suggestion.
 
-**Give a star if you think this extension is useful. Thanks.**
+Give a star if you think this extension is useful. Thanks.
 
-## Useful links
+## Related links
 
-[Ultimate Member core plugin info and download](https://wordpress.org/plugins/ultimate-member)
+[Ultimate Member](https://wordpress.org/plugins/ultimate-member) is the primary plugin for adding community functionality to WordPress.
 
-[Documentation for Ultimate Member](https://docs.ultimatemember.com)
+Paid extensions for Ultimate Member can be found on the [ultimatemember.com](https://ultimatemember.com/extensions/) website.
 
-[Official extensions for Ultimate Member](https://ultimatemember.com/extensions/)
+Free extensions for Ultimate Member can be found on [wordpress.org](https://wordpress.org/plugins/tags/ultimate-member/) and [github.com](https://github.com/topics/ultimate-member).
 
-[Free extensions for Ultimate Member](https://docs.google.com/document/d/1wp5oLOyuh5OUtI9ogcPy8NL428rZ8PVTu_0R-BuKKp8/edit?usp=sharing)
-
-[Code snippets for Ultimate Member](https://docs.google.com/document/d/1_bikh4JYlSjjQa0bX1HDGznpLtI0ur_Ma3XQfld2CKk/edit?usp=sharing)
-
+Developers customizing Ultimate Member may find short code snippets useful.
+I have listed the code snippets I am aware of in [this document](https://docs.google.com/document/d/1_bikh4JYlSjjQa0bX1HDGznpLtI0ur_Ma3XQfld2CKk/edit?usp=sharing).

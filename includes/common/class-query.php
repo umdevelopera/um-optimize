@@ -1,5 +1,7 @@
 <?php
 /**
+ * Class um_ext\um_optimize\common\Query
+ *
  * Optimize queries.
  *
  * @package um_ext\um_optimize\common
@@ -13,7 +15,7 @@ if ( class_exists( 'um_ext\um_optimize\common\Query' ) ) {
 }
 
 /**
- * Class Query
+ * Class um_ext\um_optimize\common\Query
  *
  * Get an instance this way: UM()->Optimize()->query()
  *
@@ -64,7 +66,6 @@ class Query {
 	 */
 	protected $table_aliases = array();
 
-
 	/**
 	 * Filters SQL clauses to be appended to a main query.
 	 *
@@ -114,7 +115,6 @@ class Query {
 
 		return $sql;
 	}
-
 
 	/**
 	 * Generates SQL clauses for a single query array.
@@ -199,7 +199,6 @@ class Query {
 		return $sql;
 	}
 
-
 	/**
 	 * Generates SQL JOIN and WHERE clauses for a first-order query clause.
 	 *
@@ -261,7 +260,7 @@ class Query {
 				(array) $m_key
 			);
 			$join_on   = $wpdb->prepare(
-				"( %i.%i = %i.%i AND %i.`meta_key` IN ($in_string) )",
+				"( %i.%i = %i.%i AND %i.`meta_key` IN ( {$in_string} ) )",
 				$this->primary_table,
 				$this->primary_id_column,
 				$alias,
@@ -366,7 +365,7 @@ class Query {
 						(array) $m_key
 					);
 					$where     = $wpdb->prepare(
-						"%i.`meta_key` IN ($in_string)",
+						"%i.`meta_key` IN ( {$in_string} )",
 						$alias
 					);
 					break;
@@ -390,20 +389,20 @@ class Query {
 
 				case '!=':
 				case 'NOT EXISTS':
-					$where = $wpdb->prepare(
-						$compare_start . ' AND %i.`meta_key` = %s ' . $compare_end,
+					$where = $compare_start . $wpdb->prepare(
+						' AND %i.`meta_key` = %s ',
 						$subquery_alias,
 						$m_key
-					);
+					) . $compare_end;
 					break;
 
 				case 'NOT LIKE':
 					$compare_value = '%' . $wpdb->esc_like( $m_key ) . '%';
-					$where         = $wpdb->prepare(
-						$compare_start . ' AND %i.`meta_key` LIKE %s ' . $compare_end,
+					$where         = $compare_start . $wpdb->prepare(
+						' AND %i.`meta_key` LIKE %s ',
 						$subquery_alias,
 						$compare_value
-					);
+					) . $compare_end;
 					break;
 
 				case 'NOT IN':
@@ -411,25 +410,25 @@ class Query {
 						substr( str_repeat( ',%s', count( $m_key ) ), 1 ),
 						(array) $m_key
 					);
-					$where     = $wpdb->prepare(
-						$compare_start . " AND %i.`meta_key` IN ($in_string)" . $compare_end,
+					$where     = $compare_start . $wpdb->prepare(
+						" AND %i.`meta_key` IN ( {$in_string} )",
 						$subquery_alias
-					);
+					) . $compare_end;
 					break;
 
 				case 'NOT REGEXP':
 					if ( 'BINARY' === strtoupper( $m_key_type ) ) {
-						$where = $wpdb->prepare(
-							$compare_start . ' AND CAST(%i.`meta_key` AS BINARY) REGEXP BINARY %s ' . $compare_end,
+						$where = $compare_start . $wpdb->prepare(
+							' AND CAST(%i.`meta_key` AS BINARY) REGEXP BINARY %s ',
 							$subquery_alias,
 							$m_key
-						);
+						) . $compare_end;
 					} else {
-						$where = $wpdb->prepare(
-							$compare_start . ' AND %i.`meta_key` REGEXP %s ' . $compare_end,
+						$where = $compare_start . $wpdb->prepare(
+							' AND %i.`meta_key` REGEXP %s ',
 							$subquery_alias,
 							$m_key
-						);
+						) . $compare_end;
 					}
 					break;
 			}
@@ -516,7 +515,6 @@ class Query {
 
 		return $sql;
 	}
-
 
 	/**
 	 * Retrieves an array of posts matching the given criteria.
