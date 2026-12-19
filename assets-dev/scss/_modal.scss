@@ -1,0 +1,60 @@
+/* modal */
+
+@use 'common';
+
+div.um-modal {
+	.um-modal-header {
+		background-color: var( --color-active, #3ba1da );
+	}
+	.um-modal-body {
+		@include common.box;
+	}
+	small.um-max-filesize {
+		color: var( --color-light-text, #999999 );
+	}
+	div.ajax-upload-dragdrop {
+		border-color: var( --color-line, #dddddd );
+	}
+
+	.um-modal-btn:not(.alt),
+	.ajax-upload-dragdrop .upload {
+		@include common.btn-pr;
+		&:hover {
+			background-color: var( --color-btn-pr-hover, #44b0ec );
+		}
+	}
+
+	.um-modal-btn.alt {
+		@include common.btn-sc;
+		&:hover {
+			background-color: var( --color-btn-sc-hover, #e5e5e5 );
+		}
+	}
+}
+
+/* popup */
+div.um-popup {
+	@include common.box;
+	.um-popup-header {
+		border-color: var( --color-line, #dddddd );
+	}
+	h1 {
+		color: var( --color-text, #444444 );
+		font-size: 1.6rem;
+	}
+	h2 {
+		color: var( --color-text, #444444 );
+		font-size: 1.5rem;
+	}
+	h3 {
+		color: var( --color-text, #444444 );
+		font-size: 1.4rem;
+	}
+	h4 {
+		color: var( --color-text, #444444 );
+		font-size: 1.3rem;
+	}
+	table {
+		text-align: justify;
+	}
+}

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ultimate Member - Optimize\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-01-19 11:35+0000\n"
+"POT-Creation-Date: 2026-12-22 18:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -16,138 +16,181 @@ msgstr ""
 "X-Loco-Version: 2.6.6; wp-6.4-RC3\n"
 "X-Domain: um-optimize"
 
-#: includes/admin/class-settings-color.php:369
-#: includes/admin/class-settings-color.php:421
+#: includes/admin/class-settings-color.php:450
+#: includes/admin/class-settings-color.php:506
 msgid "Active element"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:374
+#: includes/admin/class-settings-color.php:455
 msgid "Active element text"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:473
+#: includes/admin/class-settings-color.php:527
 msgid "Active tab"
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:115
+#: includes/admin/templates/colors-table-extra-tablenav-top.php:15
+msgid "Add color scheme"
+msgstr ""
+
+#: includes/admin/class-settings-optimize.php:123
 msgid "Allow using Cover Photo images from the browser cache."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:109
+#: includes/admin/class-settings-optimize.php:117
 msgid "Allow using Profile Photo images from the browser cache."
 msgstr ""
 
-#: includes/admin/class-settings-color.php:379
-#: includes/admin/class-settings-color.php:426
-#: includes/admin/class-settings-color.php:478
+#: includes/admin/class-settings-color-table.php:95
+msgid "Apply"
+msgstr ""
+
+#: includes/admin/class-settings-color.php:425
+#: includes/admin/class-settings-color.php:476
+#: includes/admin/class-settings-color.php:532
 msgid "Background"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:431
+#: includes/admin/class-settings-color.php:481
 msgid "Background for item"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:436
+#: includes/admin/class-settings-color.php:486
 msgid "Border"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:191
-#: includes/admin/class-settings-color.php:294
+#: includes/admin/templates/colors-uploader.php:19
+msgid "Color scheme json file"
+msgstr ""
+
+#: includes/admin/templates/colors-table-extra-tablenav-bottom.php:24
+msgid "Color scheme name"
+msgstr ""
+
+#: includes/admin/class-settings-color.php:327
+msgid "Color Schemes"
+msgstr ""
+
+#: includes/admin/class-settings-color.php:316
+#: includes/admin/class-settings-color.php:352
 msgid "Colors"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:165
+#: includes/admin/class-settings-color.php:291
 msgid "Colors have been imported."
 msgstr ""
 
-#: includes/admin/class-settings-color.php:161
+#: includes/admin/class-settings-color.php:287
 msgid "Colors have been reset to default values."
 msgstr ""
 
-#: includes/admin/class-settings-color.php:168
+#: includes/admin/class-settings-color.php:294
 msgid "Colors have not been imported."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:77
+#: includes/admin/class-settings-color-table.php:57
+msgid "Colour Scheme"
+msgstr ""
+
+#: includes/admin/class-settings-color-table.php:58
+msgid "Colour Schemes"
+msgstr ""
+
+#: includes/admin/class-settings-optimize.php:84
 msgid ""
 "Combine CSS files queued by the Ultimate Member plugin and its extensions."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:83
+#: includes/admin/class-settings-optimize.php:90
 msgid ""
 "Combine JS files queued by the Ultimate Member plugin and its extensions."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:82
+#: includes/admin/class-settings-optimize.php:89
 msgid "Combine scripts"
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:76
+#: includes/admin/class-settings-optimize.php:83
 msgid "Combine styles"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:404
+#: includes/admin/class-settings-color.php:460
 msgid "Common"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:257
-msgid "Confirm colors import."
-msgstr ""
-
-#: includes/admin/class-settings-color.php:251
+#: includes/admin/templates/colors-uploader.php:33
 msgid "Confirm colors reset."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:114
+#: includes/admin/class-settings-optimize.php:122
 msgid "Cover Photo caching"
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:121
+#: includes/admin/class-settings-optimize.php:129
 msgid "Cover Photo size in directory"
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:88
+#: includes/admin/templates/colors-table-extra-tablenav-bottom.php:22
+msgid "Create a new color scheme based on the current settings"
+msgstr ""
+
+#: includes/admin/class-settings-optimize.php:95
 msgid "CSS and JS"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:252
-#: includes/admin/class-settings-color.php:258
+#: includes/admin/templates/colors-uploader.php:34
 msgid "Current colors will be overridden."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:102
+#: includes/admin/class-settings-color-table.php:219
+msgid "Date"
+msgstr ""
+
+#: includes/admin/class-settings-optimize.php:110
 msgid "Default"
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:65
+#: includes/admin/class-settings-color-table.php:124
+msgid "Delete"
+msgstr ""
+
+#: includes/admin/class-settings-optimize.php:72
 msgid "Dequeue CSS files on pages that do not have Ultimate Member components."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:71
+#: includes/admin/class-settings-optimize.php:78
 msgid "Dequeue JS files on pages that do not have Ultimate Member components."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:70
+#: includes/admin/class-settings-optimize.php:77
 msgid "Dequeue unused scripts"
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:64
+#: includes/admin/class-settings-optimize.php:71
 msgid "Dequeue unused styles"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:288
+#: includes/admin/class-settings-color-table.php:109
+msgid "Download"
+msgstr ""
+
+#: includes/admin/class-settings-color.php:346
 msgid "Enable custom colors"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:240
-msgid "Export colors"
+#: includes/admin/class-settings-optimize.php:157
+msgid "Enable profile menu data caching."
 msgstr ""
 
-#: includes/admin/class-settings-color.php:456
+#: includes/admin/class-settings-color.php:511
 msgid "Fields and filters"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:483
+#: includes/admin/class-plugin.php:59
+msgid "Find free and paid extensions for Ultimate Members on"
+msgstr ""
+
+#: includes/admin/class-settings-color.php:537
 msgid "Hover"
 msgstr ""
 
@@ -159,16 +202,22 @@ msgstr ""
 msgid "https://github.com/umdevelopera/um-optimize"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:289
+#: includes/admin/class-settings-color.php:347
 msgid "I wish to customize Ultimate Member colors."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:129
+#: includes/admin/templates/colors-uploader.php:16
+msgid ""
+"If you have a color scheme in a .json format, you may add it by uploading it "
+"here."
+msgstr ""
+
+#: includes/admin/class-settings-optimize.php:137
 msgid "Images"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:244
-msgid "Import colors"
+#: includes/admin/templates/colors-uploader.php:23
+msgid "Import now"
 msgstr ""
 
 #. Description of the plugin
@@ -177,166 +226,195 @@ msgid ""
 "Member colors."
 msgstr ""
 
-#: includes/admin/class-settings-color.php:451
+#: includes/admin/class-settings-color.php:501
 msgid "Label"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:384
+#: includes/admin/class-settings-color.php:430
 msgid "Light line"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:394
+#: includes/admin/class-settings-color.php:440
 msgid "Light text"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:389
+#: includes/admin/class-settings-color.php:435
 msgid "Line"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:312
+#: includes/admin/class-settings-color.php:369
 msgid "Link"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:317
+#: includes/admin/class-settings-color.php:374
 msgid "Link hover"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:352
+#: includes/admin/class-settings-color.php:409
 msgid "Links and buttons"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:243
-msgid "Load colors from the file"
+#: includes/admin/templates/colors-table-extra-tablenav-top.php:14
+#: includes/admin/templates/colors-uploader.php:21
+msgid "Load color scheme from a file"
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:89
+#: includes/admin/class-settings-optimize.php:98
 msgid ""
 "Loading one large style or script file has less impact on page rendering "
 "delay than loading multiple files. It is recommended to combine multiple "
 "Ultimate Member styles and scripts into one style file and one script file."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:45
+#: includes/admin/class-settings-optimize.php:53
 msgid "Optimize"
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:182
+#: includes/admin/class-settings-optimize.php:216
 msgid ""
 "Optimize the SQL query that retrieves albums for the User Photos extension."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:174
+#: includes/admin/class-settings-optimize.php:208
 msgid ""
 "Optimize the SQL query that retrieves notes for the User Notes extension."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:166
+#: includes/admin/class-settings-optimize.php:200
 msgid "Optimize the SQL query that retrieves posts for the Groups extension."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:158
+#: includes/admin/class-settings-optimize.php:192
 msgid ""
 "Optimize the SQL query that retrieves posts for the Social Activity "
 "extension."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:190
+#: includes/admin/class-settings-optimize.php:224
 msgid ""
 "Optimize the SQL query that retrieves reviews for the User Reviews extension."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:150
+#: includes/admin/class-settings-optimize.php:184
 msgid "Optimize the SQL query that retrieves users for the member directory."
 msgstr ""
 
-#: includes/admin/class-settings-color.php:441
+#: includes/admin/class-settings-color-table.php:216
+msgid "Palette"
+msgstr ""
+
+#: includes/admin/class-settings-color.php:491
 msgid "Placeholder"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:322
+#: includes/admin/class-settings-color.php:379
 msgid "Primary button"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:327
+#: includes/admin/class-settings-color.php:384
 msgid "Primary button hover"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:332
+#: includes/admin/class-settings-color.php:389
 msgid "Primary button text"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:493
+#: includes/admin/class-settings-optimize.php:162
+msgid "Profile"
+msgstr ""
+
+#: includes/admin/class-settings-color.php:547
 msgid "Profile menu"
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:108
+#: includes/admin/class-settings-optimize.php:156
+msgid "Profile Menu caching"
+msgstr ""
+
+#: includes/admin/class-settings-optimize.php:116
 msgid "Profile Photo caching"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:236
+#: includes/admin/templates/colors-table-extra-tablenav-bottom.php:18
 msgid "Reset colors"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:235
-msgid "Restore default colors"
+#: includes/admin/templates/colors-table-extra-tablenav-bottom.php:17
+msgid "Restore default color scheme"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:239
-msgid "Save colors to the file"
+#: includes/admin/templates/colors-table-extra-tablenav-bottom.php:23
+msgid "Save colors"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:337
+#: includes/admin/class-settings-color-table.php:215
+msgid "Scheme"
+msgstr ""
+
+#: includes/admin/class-settings-color-table.php:177
+msgid "Search colour scheme"
+msgstr ""
+
+#: includes/admin/class-settings-color.php:394
 msgid "Secondary button"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:342
+#: includes/admin/class-settings-color.php:399
 msgid "Secondary button hover"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:347
+#: includes/admin/class-settings-color.php:404
 msgid "Secondary button text"
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:124
+#: includes/admin/class-settings-optimize.php:132
 msgid "Select the size of the Cover Photo thumbnail for the member directory."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:157
+#: includes/admin/class-plugin.php:42
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-settings-color-table.php:217
+msgid "Site"
+msgstr ""
+
+#: includes/admin/class-settings-optimize.php:191
 msgid "Speed up Activity"
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:165
+#: includes/admin/class-settings-optimize.php:199
 msgid "Speed up Groups"
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:149
+#: includes/admin/class-settings-optimize.php:183
 msgid "Speed up member directories"
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:173
+#: includes/admin/class-settings-optimize.php:207
 msgid "Speed up Notes"
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:181
+#: includes/admin/class-settings-optimize.php:215
 msgid "Speed up Photos"
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:189
+#: includes/admin/class-settings-optimize.php:223
 msgid "Speed up Reviews"
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:195
+#: includes/admin/class-settings-optimize.php:229
 msgid "SQL queries"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:399
-#: includes/admin/class-settings-color.php:446
-#: includes/admin/class-settings-color.php:488
+#: includes/admin/class-settings-color.php:445
+#: includes/admin/class-settings-color.php:496
+#: includes/admin/class-settings-color.php:542
 msgid "Text"
 msgstr ""
 
 #. %s - plugin name.
-#: um-optimize.php:58
+#: um-optimize.php:55
 #, php-format
 msgid ""
 "The <strong>%s</strong> extension requires the Ultimate Member plugin to be "
@@ -344,23 +422,29 @@ msgid ""
 "org/plugins/ultimate-member\">here</a>"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:283
-msgid "Tools"
+#: includes/admin/class-settings-optimize.php:165
+msgid ""
+"The data returned by these filters can be cached to avoid repeating resource-"
+"intensive database queries."
+msgstr ""
+
+#: includes/admin/class-settings-color-table.php:218
+msgid "Theme"
 msgstr ""
 
 #. Name of the plugin
 msgid "Ultimate Member - Optimize and Color"
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:130
+#: includes/admin/class-settings-optimize.php:138
 msgid ""
 "Ultimate Member does not allow using Cover Photo and Profile Photo images "
 "from the browser cache. This approach is safe and secure, but it slows down "
-"rendering the member directory and pages with Ultimate Member components. It "
-"is recommended to allow using images from the browser cache."
+"rendering the member directory and pages with the cover and profile photos. "
+"It is recommended to allow using images from the browser cache."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:89
+#: includes/admin/class-settings-optimize.php:96
 msgid ""
 "Ultimate Member loads various styles and scripts that are necessary for its "
 "components to work. Extensions can also load their own styles and scripts. "
@@ -369,7 +453,14 @@ msgid ""
 "pages that do not have its components."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:130
+#: includes/admin/class-settings-optimize.php:163
+msgid ""
+"Ultimate Member triggers the `um_profile_tabs` and `um_user_profile_tabs` "
+"filters to build the profile menu. These filters may be triggered multiple "
+"times, slowing down the profile display."
+msgstr ""
+
+#: includes/admin/class-settings-optimize.php:140
 msgid ""
 "Ultimate Member uses the largest Cover Photo thumbnail in the member "
 "directory on the desktop. However, the directory does not need large images. "
@@ -377,7 +468,7 @@ msgid ""
 "to load images faster."
 msgstr ""
 
-#: includes/admin/class-settings-optimize.php:196
+#: includes/admin/class-settings-optimize.php:230
 msgid ""
 "Ultimate Member uses the standard WP_Query and WP_User_Query classes to "
 "build database queries. Queries created this way are reliable and stable, "
@@ -391,7 +482,7 @@ msgstr ""
 msgid "umdevelopera"
 msgstr ""
 
-#: includes/admin/class-settings-color.php:295
+#: includes/admin/class-settings-color.php:353
 msgid ""
 "You can use tools to export/import the color set or restore the default "
 "color set. Turn on \"Enable custom colors\" and use settings below to "

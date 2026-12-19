@@ -1,0 +1,18 @@
+/* links */
+
+div.um {
+	a.um-link,
+	a:not(.button,.um-button,.um-modal-btn) {
+		color: var( --color-link, #3ba1da );
+		text-decoration: none;
+		&:hover {
+			color: var( --color-link-hover, #44b0ec );
+		}
+	}
+	a.um-link-alt {
+		color: var( --color-link, #3ba1da ) !important;
+		&:hover {
+			color: var( --color-link-hover, #44b0ec ) !important;
+		}
+	}
+}

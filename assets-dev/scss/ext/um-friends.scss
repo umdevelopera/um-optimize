@@ -1,0 +1,20 @@
+/* um-friends */
+
+@use '../common';
+
+div.um-profile :is(.um-friends-coverbtn,.um-friends-nocoverbtn) a.um-button {
+	@include common.btn-sc;
+}
+
+div.um {
+	.um-friends-user {
+		border-color: var( --color-light-line, #eeeeee );
+		min-height: 80px;
+	}
+	.um-friends-user-photo {
+		top: 15px;
+	}
+	.um-friends-user .um-friends-user-name a {
+		color: var( --color-text, #444444 );
+	}
+}

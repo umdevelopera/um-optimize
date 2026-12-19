@@ -1,0 +1,37 @@
+/* um-user-tags */
+
+// field.
+div.um .um-user-tags {
+	.um-user-tag {
+		background-color: var( --color-light-line, #eeeeee );
+		border-color: var( --color-line, #dddddd );
+
+		&:hover {
+			background-color: var( --color-line, #dddddd );
+		}
+	}
+
+	.um-user-tag a:hover {
+		color: var( --color-text, #444444 );
+	}
+}
+
+// shortcode.
+div.um-user-tags-wdgt {
+	.um-user-tags-wdgt-item {
+		a.tag {
+			background-color: var( --color-light-line, #eeeeee );
+			border-color: var( --color-line, #dddddd );
+			color: var( --color-text, #444444 );
+
+			&:hover {
+				background-color: var( --color-line, #dddddd );
+				color: var( --color-text, #444444 );
+			}
+		}
+
+		span.count {
+			color: var( --color-light-text, #999999 );
+		}
+	}
+}

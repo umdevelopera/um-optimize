@@ -1,0 +1,97 @@
+/* um-woocommerce */
+
+@use '../common';
+
+// profile.
+div.um-profile {
+	.um-woo-grid {
+		@include common.box;
+
+		.um-woo-grid-content,
+		.um-woo-grid-meta,
+		.um-woo-stock_state {
+			color: var( --color-light-text, #999999 );
+		}
+	}
+}
+
+// account.
+div.um-account {
+	.um-account-tab .um-woo-form {
+		table.shop_table {
+			border-spacing: 0;
+
+			tr :is(td,th) {
+				background-color: var( --color-background, #ffffff );
+				border-color: var( --color-light-line, #eeeeee );
+				color: var( --color-text, #444444 );
+			}
+			thead :is(td,th) {
+				background-color: var( --color-light-line, #eeeeee );
+			}
+
+			td.order-date time {
+				color: var( --color-light-text, #999999 );
+			}
+		}
+
+		.button {
+			background-color: var( --color-btn-pr, #3ba1da ) !important;
+			color: var( --color-btn-pr-text, #ffffff );
+
+			&:hover {
+				background-color: var( --color-btn-pr-hover, #44b0ec ) !important;
+			}
+		}
+
+		.shop_table .button,
+		.shop_table .wp-element-button {
+			background-color: var( --color-btn-sc, #eeeeee ) !important;
+			color: var( --color-btn-sc-text, #666666 ) !important;
+			display: inline-block;
+
+			&:hover {
+				background-color: var( --color-btn-sc-hover, #e5e5e5 ) !important;
+			}
+		}
+	}
+}
+
+// order popup.
+div.um-popup-order {
+	.um-woo-orderid,
+	.um-woo-customer {
+		color: var( --color-text, #444444 );
+	}
+
+	table{
+		border-spacing: 0;
+		:is(td,th){
+			@include common.box;
+		}
+		thead :is(td,th){
+			background-color: var( --color-light-line, #eeeeee );
+		}
+	}
+
+	.button{
+		@include common.btn-sc;
+		display: inline-block;
+	}
+
+	.order-info mark {
+		background-color: var( --color-light-line, #eeeeee );
+		color: var( --color-text, #444444 );
+	}
+}
+
+// wishlist.
+#um_wishlist_tab_content {
+	ul.wishlist_table.mobile {
+		padding: 0;
+	}
+
+	.share-button a {
+		color: var( --color-share-button-color, #fff );
+	}
+}

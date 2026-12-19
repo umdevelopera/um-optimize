@@ -1,0 +1,10 @@
+/* um-mycred */
+
+.um-mycred-account-col {
+	.um-field-label strong {
+		color: var( --color-field-label, #555555 ) !important;
+	}
+	.um-field-area input.um-mycred-amount {
+		display: inline-block !important;
+	}
+}

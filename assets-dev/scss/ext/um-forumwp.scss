@@ -1,0 +1,20 @@
+/* um-forumwp */
+
+div.um {
+	.fmwp-user-replies .fmwp-reply-row,
+	.fmwp-user-topics .fmwp-topics-wrapper-heading,
+	.fmwp-user-topics .fmwp-topics-wrapper .fmwp-topic-row {
+		border-color: var( --color-light-line, #eeeeee );
+	}
+	.fmwp-user-replies .fmwp-reply-row .fmwp-reply-base .fmwp-reply-data .fmwp-reply-top .fmwp-reply-head .fmwp-reply-subdata,
+	.fmwp-user-replies .fmwp-reply-content,
+	.fmwp-user-topics .fmwp-topic-forum,
+	.fmwp-user-topics .fmwp-topic-forum a {
+		color: var( --color-light-text, #999999 );
+	}
+	.fmwp-user-replies .fmwp-reply-row .fmwp-reply-base .fmwp-reply-data .fmwp-reply-top .fmwp-reply-head .fmwp-reply-head-data a,
+	.fmwp-user-topics .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-title-line a,
+	.fmwp-user-topics .fmwp-topic-forum a:hover {
+		color: var( --color-text, #444444 );
+	}
+}

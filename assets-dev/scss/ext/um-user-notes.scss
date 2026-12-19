@@ -1,0 +1,52 @@
+/* um-user-notes */
+
+@use '../common';
+
+div.um-notes-holder {
+	a:not(.button,.um-button,.um-modal-btn) {
+		@include common.link;
+	}
+	.note-block {
+		@include common.box;
+	}
+}
+
+// view.
+div.um_notes_modal_content {
+	.um-notes-action-buttons button > i {
+		margin-right: 8px;
+	}
+}
+
+// add-edit.
+:is(#um-user-notes-add,#um-user-notes-edit) {
+	.um_notes_image_label > span[data-add_photo] {
+		background-color: rgba(255,255,255,0.3);
+		color: var( --color-text, #444444 );
+		padding: 1em;
+	}
+	#note_title,
+	select {
+		@include common.field-color;
+	}
+	.um_notes_author_date {
+		color: var( --color-light-text, #999999 );
+	}
+	.um_notes_author_date a.um_notes_author_profile_link,
+	.um_notes_author_date a.user_profile_link {
+		color: var( --color-text, #444444 );
+	}
+	.wp-editor-container {
+		border: none;
+	}
+	.wp-editor-container > .mce-container {
+		border: 1px solid var( --color-line, #dddddd );
+	}
+	.um_note_read_more {
+		color: inherit;
+	}
+	button.um-modal-btn,
+	select.um-form-field {
+		@include common.btn-size-modal;
+	}
+}

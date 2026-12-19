@@ -1,0 +1,201 @@
+/* um-user-photos */
+
+@use '../common';
+
+// albums.
+div.um-user-photos-albums {
+	.um-user-photos-album {
+		background-color: var( --color-background, #ffffff );
+		color: var( --color-text, #444444 );
+	}
+
+	.um-user-photos-album-head {
+		align-items: center;
+		border-color: var( --color-line, #dddddd );
+
+		a:not(.um-link) {
+			color: var( --color-text, #444444 );
+		}
+
+		h2 {
+			margin: 0;
+		}
+	}
+	.um-user-photos-image-block .um-user-photos-image-block-buttons a {
+		background-color: rgb( 0 0 0 / 3% );
+		color: white;
+
+		&:hover {
+			background-color: rgb( 255 255 255 / 6% );
+			color: black;
+		}
+	}
+}
+
+// modal.
+div.um-user-photos-modal {
+	.um-user-photos-modal-body {
+		@include common.box;
+
+		.um-user-photos-modal-head {
+			border-bottom: 1px solid var( --color-line, #dddddd );
+
+			.um-user-photos-modal-title {
+				color: var( --color-text, #444444 );
+				text-decoration: none;
+			}
+		}
+	}
+
+	.um-user-photos-like-list-item {
+		margin: 0 0 10px;
+
+		a {
+			color: var( --color-text, #444444 );
+			text-decoration: none;
+
+			> * {
+				display: inline-block;
+				line-height: 40px;
+				vertical-align: middle;
+			}
+		}
+	}
+
+	.um-modal-btn.alt {
+		@include common.btn-sc;
+	}
+	.um-modal-btn:not(.alt) {
+		@include common.btn-pr;
+	}
+
+	.um-user-photos-modal-footer :is(select,.um-modal-btn) {
+		@include common.btn-size-modal;
+	}
+}
+
+// modal-widget.
+div.imgs-grid-modal .modal-caption {
+	background-color: transparent;
+	padding-top: 0;
+
+	div.um-user-photos-widget {
+		margin-top: 0;
+
+		@include common.avatar;
+
+		a:not(.button,.um-button,.um-modal-btn) {
+			@include common.link;
+		}
+
+		:is(.um-user-photos-head, .um-user-photos-body, .um-user-photos-foot, .um-user-photos-comments, .um-user-photos-disp) {
+			@include common.box;
+		}
+
+		.um-user-photos-head {
+			.um-user-photos-author .um-user-photos-author-meta .um-user-photos-author-url a {
+				color: var( --color-text, #444444 ) !important;
+			}
+			.um-user-photos-author-meta .um-user-photos-metadata a.um-user-photos-metadata-date {
+				color: var( --color-light-text, #999999 ) !important;
+			}
+		}
+
+		.um-user-photos-body {
+			.um-user-photos-bodyinner {
+				border-top: 1px solid var( --color-light-line, #eeeeee );
+				padding: 0 15px;
+
+				.um-user-photos-bodyinner-txt > * {
+					margin: 5px 0;
+				}
+			}
+
+			.um-user-photos-disp .um-user-photos-left span.um-user-photos-disp-span {
+				color: var( --color-light-text, #999999 );
+			}
+		}
+
+		.um-user-photos-foot {
+			.um-user-photos-actions {
+				a {
+					height: auto;
+				}
+
+				div a {
+					color: var( --color-light-text, #999999 );
+
+					&:hover {
+						color: var( --color-text, #444444 );
+					}
+
+					i {
+						color: inherit;
+					}
+				}
+			}
+		}
+
+		.um-user-photos-comments {
+			.um-button:not(.um-alt) {
+				@include common.btn-pr;
+			}
+
+			.um-user-photos-comment-area .um-user-photos-comment-box .um-user-photos-comment-textarea {
+				@include common.field-color;
+			}
+
+			.um-user-photos-comment-author-link a {
+				color: var( --color-text, #444444 ) !important;
+			}
+
+			.um-user-photos-comment-info .um-user-photos-comment-meta {
+				.um-user-photos-editc a {
+					color: var( --color-light-text, #999999 );
+				}
+
+				a.um-user-photos-comment-permalink {
+					color: var( --color-light-text, #999999 ) !important;
+				}
+			}
+
+			.um-user-photos-editc-d {
+				background-color: var( --color-background, #ffffff );
+				border: 1px solid var( --color-light-line, #eeeeee );
+
+				a:hover {
+					background-color: var( --color-light-line, #eeeeee );
+					color: var( --color-text, #444444 );
+				}
+			}
+		}
+
+		.um-user-photos-bodyinner-txt:empty,
+		.um-user-photos-bodyinner-photo:empty,
+		.um-user-photos-bodyinner-video:empty,
+		.um-user-photos-comments .um-user-photos-comment-info .um-user-photos-comment-meta > span:last-child::after {
+			display: none;
+		}
+	}
+}
+
+// shortcode.
+div.ultimatemember_albums {
+	.um-user-photos-album {
+		@include common.box;
+	}
+	.um-user-photos-album-link img {
+		width: 100%;
+	}
+	.um-member-photo a img {
+		border-radius: var( --color-avatar-radius, 999px );
+		margin-bottom: -65px;
+		top: -50px;
+	}
+	.um-pagi {
+		margin-top: 10px;
+		.pagi {
+			@include common.pagi;
+		}
+	}
+}

@@ -29,6 +29,23 @@ class Init {
 	public function __construct() {
 		$this->settings_color();
 		$this->settings_optimize();
+
+		// Plugins table.
+		add_action( 'pre_current_active_plugins', array( $this, 'plugin' ) );
+	}
+
+	/**
+	 * Plugins table.
+	 *
+	 * Hooked: pre_current_active_plugins - 10
+	 *
+	 * @return Plugin
+	 */
+	public function plugin() {
+		if ( empty( UM()->classes['um_ext\um_optimize\admin\Plugin'] ) ) {
+			UM()->classes['um_ext\um_optimize\admin\Plugin'] = new Plugin();
+		}
+		return UM()->classes['um_ext\um_optimize\admin\Plugin'];
 	}
 
 	/**

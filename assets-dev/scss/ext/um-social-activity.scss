@@ -1,0 +1,98 @@
+/* um-social-activity */
+
+@use '../common';
+
+div.um-activity-widget {
+	@include common.avatar;
+
+	.um-activity-head,
+	.um-activity-body,
+	.um-activity-foot,
+	.um-activity-disp,
+	.um-activity-dialog,
+	.um-activity-dialog span.sep,
+	.um-activity-comments,
+	.um-activity-editc-d {
+		@include common.box;
+	}
+	.um-activity-head,
+	.um-activity-foot {
+		box-shadow: inset 0px 0px 99px rgb( 0 0 0 / 3% );
+	}
+	.um-activity-bodyinner-txt span.post-meta {
+		background-color: var( --color-background, #ffffff );
+		border-color: var( --color-line, #dddddd );
+		box-shadow: inset 0px 0px 99px rgba(0,0,0,0.03);
+	}
+	.um-activity-preview {
+		border-color: var( --color-line, #dddddd );
+	}
+	.um-activity-disp {
+		margin: 0;
+		padding: 5px 15px;
+	}
+	.um-activity-actions a {
+		height: auto;
+	}
+	.um-activity-author-url i,
+	.um-activity-disp span.um-activity-disp-span,
+	.um-activity-editc a,
+	.um-activity-comment-hide,
+	.um-activity-join,
+	.upload {
+		color: var( --color-light-text, #999999 );
+	}
+	.um-activity-ticon,
+	.um-activity-actions :is(a, i),
+	.um-activity-author-meta span.um-activity-metadata a,
+	.um-activity-comment-meta a.um-activity-comment-permalink {
+		color: var( --color-light-text, #999999 ) !important;
+	}
+	.um-activity-bodyinner-txt,
+	.um-activity-comment-text,
+	.um-activity-comment-hide:hover,
+	.upload:hover {
+		color: var( --color-text, #444444 );
+	}
+	.um-activity-dialog a,
+	.um-activity-ticon:hover,
+	.um-activity-bodyinner-txt .post-meta :is(a, span),
+	.um-activity-actions :is(a:hover, a:hover i) {
+		color: var( --color-text, #444444 ) !important;
+	}
+
+	// dropdown-menu.
+	.um-activity-dialog,
+	.um-activity-comment-meta .um-activity-editc-d {
+		background-color: var( --color-background, #ffffff );
+		border: 1px solid var( --color-light-line, #eeeeee );
+		a:hover {
+			background-color: var( --color-light-line, #eeeeee );
+			color: var( --color-text, #444444 );
+		}
+	}
+	.um-activity-dialog span.sep:first-child {
+		display: none;
+	}
+}
+
+
+// modal.
+div.um-activity-modal-head {
+	background-color: var( --color-background, #ffffff );
+	color: var( --color-text, #444444 );
+}
+a.um-activity-modal-hide {
+	color: var( --color-light-text, #999999 );
+}
+a.um-activity-modal-hide:hover,
+div.um-activity-modal-name a {
+	color: var( --color-text, #444444 );
+}
+div.um-activity-modal-pic img {
+	height: 40px;
+	width: 40px;
+}
+div.um-activity-modal-name {
+	line-height: 40px;
+}

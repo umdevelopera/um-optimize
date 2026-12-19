@@ -1,0 +1,73 @@
+/* profile */
+
+@use 'common';
+
+div.um-profile {
+	@include common.avatar;
+
+	// header.
+	.um-header {
+		.um-name a {
+			color: var( --color-text, #444444 );
+		}
+		.um-meta-text,
+		.um-profile-meta,
+		.um-profile-headericon a {
+			color: var( --color-light-text, #999999 );
+		}
+		.um-profile-headericon a:hover {
+			color: var( --color-link-hover, #44b0ec );
+		}
+	}
+	:is(.um-header,.um-profile-navbar) {
+		background-color: var( --color-background, #ffffff );
+		border-color: var( --color-light-line, #eeeeee );
+		a.um-button {
+			@include common.btn-size;
+		}
+	}
+
+	// menu.
+	.um-profile-nav {
+		background-color: var( --color-menu-background, #444444 );
+		.um-profile-nav-item:hover a {
+			background-color: var( --color-menu-hover, #555555 );
+		}
+		.um-profile-nav-item.active a {
+			background-color: var( --color-menu-active, #3ba1da );
+		}
+		.um-profile-nav-item a {
+			color: var( --color-menu-text, #ffffff ) !important;
+		}
+	}
+
+	.um-profile-subnav {
+		background-color: var( --color-light-line, #eeeeee );
+		a {
+			color: var( --color-light-text, #999999 );
+			&:hover {
+				color: var( --color-text, #444444 );
+			}
+			&.active {
+				color: var( --color-active, #3ba1da );
+			}
+			span {
+				background-color: var( --color-line, #dddddd );
+				color: var( --color-light-text, #999999 ) !important;
+			}
+		}
+	}
+
+	// tabs.
+	.um-profile-note,
+	.um-profile-note span,
+	.um-item-meta {
+		color: var( --color-light-text, #999999 );
+	}
+	.um-item {
+		border-color: var( --color-light-line, #eeeeee );
+		.um-item-link :is(a, i) {
+			color: var( --color-text, #444444 );
+		}
+	}
+}

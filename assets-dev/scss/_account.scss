@@ -1,0 +1,81 @@
+/* account page */
+
+@use 'common';
+
+div.um-account {
+	@include common.avatar;
+
+	// sidebar header.
+	&.um-editing div.um-account-heading {
+		color: var( --color-text, #444444 );
+	}
+	&.uimob800 .um-account-meta a {
+		border-color: var( --color-line, #dddddd );
+	}
+	.um-account-meta .um-account-name > a {
+		color: var( --color-text, #444444 );
+	}
+
+	// sidebar menu.
+	.um-account-nav a {
+		border-bottom: var( --color-light-line, #eeeeee ) !important;
+		color: var( --color-text, #444444 ) !important;
+		&.current .ico {
+			color: var( --color-active, #3ba1da );
+		}
+		&:not(.current):not(:hover) span.arr {
+			opacity: 0.7;
+		}
+	}
+
+	.um-account-side ul li {
+		background-color: var( --color-light-line, #eeeeee );
+		a {
+			color: var( --color-text, #444444 );
+
+			&:hover,
+			&.current,
+			&.current:hover,
+			span.um-account-icon,
+			span.um-account-title,
+			span.um-account-arrow {
+				color: var( --color-text, #444444 );
+			}
+
+			&:hover {
+				background-color: var( --color-line, #dddddd );
+			}
+
+			&:hover,
+			&.current	{
+				span.um-account-icon {
+					color: var( --color-active, #3ba1da );
+				}
+				span.um-account-arrow {
+					opacity: 1;
+				}
+			}
+
+			span.um-account-icon.uimob800-hide {
+				border-color: var( --color-line, #dddddd );
+			}
+		}
+	}
+
+	&.uimob800 .um-account-side ul {
+		border-color: var( --color-line, #dddddd );
+		li a {
+			color: var( --color-text, #444444 ) !important;
+			&.current {
+				background-color: var( --color-active, #3ba1da );
+				color: var( --color-active-text, #ffffff ) !important;
+			}
+		}
+	}
+
+	// tab content.
+	.um-field input[type=email] {
+		@include common.field-size;
+		@include common.field-color;
+	}
+}

@@ -1,0 +1,62 @@
+/* um-messaging */
+
+@use '../common';
+
+div.um-profile-body.messages {
+	padding: 0 !important;
+}
+
+div.um-message-conv {
+	background-color: var( --color-background, #ffffff );
+	~ .um-message-conv-view {
+		border-color: var( --color-light-line, #eeeeee );
+	}
+	a.um-message-conv-item {
+		color: var( --color-text, #444444 );
+		&.active {
+			color: var( --color-active, #3ba1da );
+		}
+	}
+}
+
+div.um-message-modal {
+	a:not(.um-button),
+	a.um-link {
+		@include common.link;
+	}
+
+	.um-message-header {
+		background-color: var( --color-background, #ffffff );
+	}
+	.um-message-header,
+	.um-message-footer {
+		border-color: var( --color-light-line, #eeeeee );
+	}
+	.um-message-header-left a {
+		color: var( --color-text, #444444 );
+	}
+	a.um-message-item-remove,
+	.um-message-header-right a,
+	.um-message-item-metadata,
+	.um-message-limit {
+		color: var( --color-light-text, #999999 );
+	}
+	.um-message-item-content {
+		background-color: var( --color-light-line, #eeeeee );
+		color: var( --color-text, #444444 );
+	}
+	.um-message-item.left_m .um-message-item-content {
+		background-color: var( --color-active, #3ba1da );
+		color: var( --color-active-text, #ffffff );
+		a {
+			color: var( --color-active-text, #ffffff );
+		}
+	}
+
+	.um-message-textarea textarea.um_message_text {
+		@include common.field-color;
+	}
+	.um-message-send {
+		@include common.btn-pr;
+	}
+}

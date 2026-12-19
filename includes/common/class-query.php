@@ -17,7 +17,7 @@ if ( class_exists( 'um_ext\um_optimize\common\Query' ) ) {
 /**
  * Class um_ext\um_optimize\common\Query
  *
- * Get an instance this way: UM()->Optimize()->query()
+ * Get an instance this way: UM()->Optimize()->common()->query()
  *
  * @package um_ext\um_optimize\common
  */

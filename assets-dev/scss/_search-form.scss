@@ -1,0 +1,12 @@
+/* search form */
+
+@use 'common';
+
+.um.um-search-form {
+	.um-search-field {
+		@include common.field-color;
+	}
+	#um-search-button {
+		@include common.btn-pr;
+	}
+}

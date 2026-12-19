@@ -1,0 +1,33 @@
+/* um-followers */
+
+div.um-profile {
+	.um-followers-rc a {
+		border-color: var( --color-light-line, #eeeeee );
+		color: var( --color-light-text, #999999 ) !important;
+	}
+	.um-followers-rc a span {
+		color: var( --color-active, #3ba1da );
+	}
+
+	.um-header {
+		span.um-follows-you {
+			color: var( --color-light-text, #999999 );
+		}
+	}
+}
+
+div.um {
+	.um-followers-user {
+		border-color: var( --color-light-line, #eeeeee );
+		min-height: 80px;
+	}
+	.um-followers-user-photo {
+		top: 15px;
+	}
+	.um-followers-user-name a {
+		color: var( --color-text, #444444 );
+	}
+	.um-followers-user-span {
+		color: var( --color-light-text, #999999 );
+	}
+}

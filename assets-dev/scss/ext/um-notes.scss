@@ -1,0 +1,5 @@
+@use '../common';
+
+div.um-notes-modal .um_notes_modal_content {
+	@include common.box;
+}

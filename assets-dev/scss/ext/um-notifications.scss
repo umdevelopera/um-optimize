@@ -1,0 +1,44 @@
+/* um-notifications */
+
+@use '../common';
+
+div.um-notification-shortcode {
+	a:not(.button,.um-button,.um-modal-btn) {
+		@include common.link;
+	}
+
+	.um-notification-header-row h4 {
+		color: var( --color-text, #444444 );
+	}
+	.um-notifications-filter {
+		border-color: var( --color-line, #dddddd );
+		color: var( --color-text, #444444 );
+		&.active {
+			background-color: var( --color-active, #3ba1da );
+			border-color: var( --color-active, #3ba1da );
+			color: var( --color-active-text, #ffffff );
+		}
+	}
+	.um-notification-header {
+		border-color: var( --color-line, #dddddd );
+	}
+	a.um-notifications-options-a,
+	a.um-notification-actions-a,
+	.um-notification-i-close i {
+		color: var( --color-light-text, #999999 );
+	}
+}
+
+div.um-notification {
+	border-bottom-color: var( --color-light-line, #eeeeee );
+	color: var( --color-text, #444444 );
+	&.unread {
+		border-left-color: var( --color-active, #3ba1da );
+	}
+	span.b2 {
+		color: var( --color-light-text, #999999 );
+	}
+	.um-notification-photo {
+		border-radius: var( --color-avatar-radius, 999px );
+	}
+}

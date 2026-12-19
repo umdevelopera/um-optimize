@@ -1,0 +1,113 @@
+/* um-reviews */
+
+// profile.
+div.um-profile {
+	.um-reviews-header,
+	.um-reviews-filter,
+	.um-reviews-avg-rating {
+		color: var( --color-text, #444444 );
+	}
+
+	.um-reviews-none {
+		border-color: var( --color-light-line, #eeeeee );
+	}
+
+	.um-reviews-item {
+		border-color: var( --color-light-line, #eeeeee );
+
+		.um-reviews-post.review-form,
+		.um-reviews-post.review-list {
+			.um-reviews-title,
+			.um-reviews-content {
+				color: var( --color-text, #444444 );
+			}
+
+			.um-reviews-meta {
+				color: var( --color-light-text, #999999 );
+				a {
+					color: var( --color-text, #444444 );
+				}
+			}
+		}
+
+		.um-reviews-replies {
+			.um-reviews-reply-item {
+				background-color: var( --color-background, #ffffff );
+				border-color: var( --color-light-line, #eeeeee );
+			}
+
+			.um-reviews-reply-post .um-reviews-reply-content {
+				color: var( --color-text, #444444 );
+			}
+
+			.um-reviews-reply-post .um-reviews-reply-meta {
+				color: var( --color-light-text, #999999 );
+				a {
+					color: var( --color-text, #444444 );
+				}
+			}
+		}
+	}
+
+	// new review.
+	.um-reviews-prepost {
+		background-color: var( --color-background, #ffffff );
+		border-color: var( --color-line, #dddddd );
+		color: var( --color-text, #444444 );
+	}
+	.um-reviews-form {
+		background-color: var( --color-background, #ffffff );
+		box-shadow: 0 0 10px 10px var( --color-background, #ffffff );
+
+		.um-reviews-title input {
+			line-height: 22px;
+		}
+	}
+
+	.um-reviews-note,
+	.um-reviews-flagged,
+	.um-reviews-pending {
+		background-color: var( --color-light-line, #eeeeee );
+		color: var( --color-light-text, #999999 );
+	}
+
+	.um-reviews-d-s {
+		display: inline-block;
+		min-width: 38px;
+	}
+	.um-reviews-d-p {
+		background-color: var( --color-light-line, #eeeeee );
+		span {
+			background-color: var( --color-active, #3ba1da );
+		}
+	}
+	.um-reviews-d-n {
+		color: var( --color-light-text, #999999 );
+	}
+}
+
+// shortcodes.
+.um-reviews-widget {
+	background-color: var( --color-background, #ffffff );
+	padding: 0 10px;
+
+	li {
+		border-color: var( --color-light-line, #eeeeee );
+
+		&:last-child {
+			border-bottom: none;
+		}
+	}
+
+	.um-reviews-widget-name a {
+		color: var( --color-text, #444444 );
+
+		&:hover {
+			color: var( --color-link-hover, #44b0ec );
+		}
+	}
+
+	.um-reviews-widget-avg {
+		color: var( --color-light-text, #999999 );
+	}
+}

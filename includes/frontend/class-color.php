@@ -24,6 +24,15 @@ if ( class_exists( 'um_ext\um_optimize\frontend\Color' ) ) {
 class Color {
 
 	/**
+	 * The plugin root object
+	 *
+	 * @return \UM_Optimize
+	 */
+	static function root() {
+		return UM()->classes[ 'Optimize' ];
+	}
+
+	/**
 	 * Class constructor.
 	 */
 	public function __construct() {
@@ -43,21 +52,21 @@ class Color {
 		$enqueue = UM()->frontend()->enqueue();
 		$suffix  = $enqueue::get_suffix();
 
-		$path = UM()->Optimize()->setup()->get_variables_file_path();
-		$src  = UM()->Optimize()->setup()->get_variables_file_url();
+		$path = self::root()->common()->color()->get_variables_file_path();
+		$src  = self::root()->common()->color()->get_variables_file_url();
 
 		wp_register_style(
 			'um-optimize-color-variables',
 			$src,
 			array(),
-			UM_OPTIMIZE_VERSION . '.' . filemtime( $path )
+			self::root()->common()->color()->version . '.' . filemtime( $path )
 		);
 
 		wp_register_style(
 			'um-optimize-color',
-			UM_OPTIMIZE_URL . 'assets/css/um-optimize-color' . $suffix . '.css',
+			self::root()->common()->color()->get_plugin_url() . 'assets/css/um-optimize-color' . $suffix . '.css',
 			array( 'um-optimize-color-variables' ),
-			UM_OPTIMIZE_VERSION
+			self::root()->common()->color()->version
 		);
 
 		wp_enqueue_style( 'um-optimize-color' );

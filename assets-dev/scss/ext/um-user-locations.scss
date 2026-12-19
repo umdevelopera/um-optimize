@@ -1,0 +1,5 @@
+/* um-user-locations */
+
+div.um :is(.um-form,.um-field) a.um_current_user_location {
+	color: var( --color-field-placeholder, #999999 );
+}

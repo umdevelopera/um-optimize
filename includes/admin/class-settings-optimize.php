@@ -44,11 +44,6 @@ class Settings_Optimize {
 			$this->settings_section_queries(),
 		);
 
-		// if the "Profile menu" setting is checked.
-		if ( UM()->options()->get( 'profile_menu' ) ) {
-			$sections[] = $this->settings_section_profile();
-		}
-
 		$settings['']['sections']['optimize'] = array(
 			'title'         => __( 'Optimize', 'um-optimize' ),
 			'form_sections' => $sections,
@@ -93,9 +88,9 @@ class Settings_Optimize {
 
 		return array(
 			'title'       => __( 'CSS and JS', 'um-optimize' ),
-			'description' => __( 'Ultimate Member loads various styles and scripts that are necessary for its components to work. Extensions can also load their own styles and scripts. Loading many styles and scripts can slow down page rendering. It is recommended to disable loading of Ultimate Member styles and scripts on pages that do not have its components.', 'um-optimize' )
+			'description' => __( 'Page loading times can be improved by disabling Ultimate Member scripts and styles on pages where they are not in use.', 'um-optimize' )
 			. '<br>'
-			. __( 'Loading one large style or script file has less impact on page rendering delay than loading multiple files. It is recommended to combine multiple Ultimate Member styles and scripts into one style file and one script file.', 'um-optimize' ),
+			. __( 'For pages where Ultimate Member scripts and styles are required, loading can be accelerated by combining the various separate script and style files.', 'um-optimize' ),
 			'fields'      => $fields,
 		);
 	}
@@ -111,18 +106,6 @@ class Settings_Optimize {
 
 		$fields = array(
 			array(
-				'id'             => 'um_optimize_profile_photo',
-				'type'           => 'checkbox',
-				'label'          => __( 'Profile Photo caching', 'um-optimize' ),
-				'checkbox_label' => __( 'Allow using Profile Photo images from the browser cache.', 'um-optimize' ),
-			),
-			array(
-				'id'             => 'um_optimize_cover_photo',
-				'type'           => 'checkbox',
-				'label'          => __( 'Cover Photo caching', 'um-optimize' ),
-				'checkbox_label' => __( 'Allow using Cover Photo images from the browser cache.', 'um-optimize' ),
-			),
-			array(
 				'id'             => 'um_optimize_cover_photo_size',
 				'type'           => 'select',
 				'size'           => 'small',
@@ -133,36 +116,37 @@ class Settings_Optimize {
 			),
 		);
 
-		return array(
-			'title'       => __( 'Images', 'um-optimize' ),
-			'description' => __( 'Ultimate Member does not allow using Cover Photo and Profile Photo images from the browser cache. This approach is safe and secure, but it slows down rendering the member directory and pages with the cover and profile photos. It is recommended to allow using images from the browser cache.', 'um-optimize' )
-			. '<br>'
-			. __( 'Ultimate Member uses the largest Cover Photo thumbnail in the member directory on the desktop. However, the directory does not need large images. It is recommended to use Cover Photo thumbnail that is about 500 pixels wide to load images faster.', 'um-optimize' ),
-			'fields'      => $fields,
-		);
-	}
+		if ( defined( 'UM_VERSION' ) && 1 === version_compare( '2.15.0', UM_VERSION ) ) {
+			$fields[] = array(
+				'id'             => 'um_optimize_cover_photo',
+				'type'           => 'checkbox',
+				'label'          => __( 'Cover Photo caching', 'um-optimize' ),
+				'checkbox_label' => __( 'Allow using Cover Photo images from the browser cache.', 'um-optimize' ),
+			);
+			$fields[] = array(
+				'id'             => 'um_optimize_profile_photo',
+				'type'           => 'checkbox',
+				'label'          => __( 'Profile Photo caching', 'um-optimize' ),
+				'checkbox_label' => __( 'Allow using Profile Photo images from the browser cache.', 'um-optimize' ),
+			);
+		}
 
-	/**
-	 * Section "Profile".
-	 *
-	 * @return array
-	 */
-	public function settings_section_profile() {
-
-		$fields = array(
-			array(
+		// if the "Profile menu" setting is checked.
+		if ( UM()->options()->get( 'profile_menu' ) ) {
+			$fields[] = array(
 				'id'             => 'um_optimize_profile_tabs',
 				'type'           => 'checkbox',
 				'label'          => __( 'Profile Menu caching', 'um-optimize' ),
 				'checkbox_label' => __( 'Enable profile menu data caching.', 'um-optimize' ),
-			),
-		);
+				'description'    => __( 'This helps avoid repeated database queries that occur when building the profile menu.', 'um-optimize' ),
+			);
+		}
 
 		return array(
-			'title'       => __( 'Profile', 'um-optimize' ),
-			'description' => __( 'Ultimate Member triggers the `um_profile_tabs` and `um_user_profile_tabs` filters to build the profile menu. These filters may be triggered multiple times, slowing down the profile display.', 'um-optimize' )
+			'title'       => __( 'Images and caching', 'um-optimize' ),
+			'description' => __( 'By default, the member directory uses the largest profile cover thumbnail. By choosing a smaller thumbnail, you can reduce data traffic and speed up the display of profile cards in the directory.', 'um-optimize' )
 			. '<br>'
-			. __( 'The data returned by these filters can be cached to avoid repeating resource-intensive database queries.', 'um-optimize' ),
+			. __( 'The profile photo and profile cover images are loaded from the server every time the page is refreshed. By allowing the use of images stored in the browser cache, you will reduce data traffic and speed up page rendering.', 'um-optimize' ),
 			'fields'      => $fields,
 		);
 	}
@@ -227,7 +211,7 @@ class Settings_Optimize {
 
 		return empty( $fields ) ? null : array(
 			'title'       => __( 'SQL queries', 'um-optimize' ),
-			'description' => __( 'Ultimate Member uses the standard WP_Query and WP_User_Query classes to build database queries. Queries created this way are reliable and stable, but are not optimized for speed. This slows down retrieving users in the member directory and posts in extensions that use custom post type. It is recommended to enable SQL queries optimization to get posts and members faster.', 'um-optimize' ),
+			'description' => __( 'Ultimate Member uses the standard WP_Query and WP_User_Query classes to build database queries. These queries are reliable, but are not optimized for speed. This slows down retrieving users in the member directory and posts in extensions that use custom post type. By enabling SQL query optimization, you will retrieve posts and members faster.', 'um-optimize' ),
 			'fields'      => $fields,
 		);
 	}

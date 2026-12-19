@@ -1,0 +1,183 @@
+/* um-groups */
+
+@use '../common';
+
+// group directory filters.
+div#um-groups-filters {
+	ul.filters {
+		border-color: var( --color-line, #dddddd );
+		display: flex;
+		padding: 0px;
+	}
+	ul.filters li {
+		&:not(:last-child) {
+			border-color: var( --color-line, #dddddd );
+		}
+		&.active {
+			background-color: var( --color-light-line, #eeeeee );
+		}
+		a {
+			color: var( --color-text, #444444 );
+			span {
+				background-color: var( --color-light-line, #eeeeee );
+				border-color: var( --color-line, #dddddd );
+			}
+		}
+	}
+}
+
+// groups directory.
+div.um-groups-directory {
+	.um-group-item {
+		border-color: var( --color-line, #dddddd );
+		> a {
+			color: var( --color-text, #444444 );
+		}
+		.actions ul li,
+		.um-group-meta ul :is(li,a) {
+			color: var( --color-light-text, #999999 );
+		}
+	}
+}
+
+// single group.
+div.um-groups-single {
+	@include common.avatar;
+
+	// header.
+	.um-member-directory-header {
+		color: var( --color-text, #444444 );
+		.um-member-directory-filters-a,
+		.um-member-directory-sorting-a {
+			color: var( --color-link, #3ba1da );
+			&:hover {
+				color: var( --color-link-hover, #44b0ec );
+			}
+		}
+	}
+
+	// tabs.
+	div.um-group-tabs-wrap {
+		border-color: var( --color-line, #dddddd );
+	}
+	ul.um-groups-single-tabs li a {
+		color: var( --color-text, #444444 );
+	}
+	ul.um-groups-single-subtabs {
+		margin-bottom: 10px;
+		li a {
+			color: var( --color-text, #444444 );
+		}
+		li.active a {
+			border-color: var( --color-line, #dddddd );
+		}
+	}
+
+	/* discussions */
+	.um-groups-widget {
+		.um-groups-head,
+		.um-groups-body,
+		.um-groups-foot,
+		.um-groups-disp,
+		.um-groups-comments,
+		.um-groups-dialog,
+		.um-groups-dialog span.sep,
+		.um-groups-editc-d {
+			@include common.box;
+		}
+		.um-groups-head,
+		.um-groups-foot {
+			box-shadow: inset 0px 0px 99px rgb( 0 0 0 / 3% );
+		}
+		a:not(.button,.um-button,.um-modal-btn) {
+			@include common.link;
+		}
+		.um-groups-actions a {
+			height: auto;
+		}
+		.um-groups-disp span.um-groups-disp-span,
+		.um-groups-editc a,
+		.um-groups-comment-hide,
+		.um-groups-join,
+		.upload {
+			color: var( --color-light-text, #999999 );
+		}
+		.um-groups-ticon,
+		.um-groups-actions :is(a, i),
+		.um-groups-author-meta span.um-groups-metadata,
+		.um-groups-author-meta span.um-groups-metadata *,
+		.um-groups-comment-meta a.um-groups-comment-permalink {
+			color: var( --color-light-text, #999999 ) !important;
+		}
+		.um-groups-bodyinner-txt,
+		.um-groups-comment-text,
+		.um-groups-comment-hide:hover,
+		.upload:hover {
+			color: var( --color-text, #444444 );
+		}
+		.um-groups-dialog a,
+		.um-groups-ticon:hover,
+		.um-groups-actions :is(a:hover, a:hover i) {
+			color: var( --color-text, #444444 ) !important;
+		}
+
+		// dropdown-menu.
+		.um-groups-dialog,
+		.um-groups-comment-meta .um-groups-editc-d {
+			background-color: var( --color-background, #ffffff );
+			border: 1px solid var( --color-light-line, #eeeeee );
+			a:hover {
+				background-color: var( --color-light-line, #eeeeee );
+				color: var( --color-text, #444444 );
+			}
+		}
+	}
+
+	// members and invites.
+	.um-member-actions a,
+	.um-group-texts ul li,
+	.um-group-buttons a.um-group-button {
+		color: var( --color-light-text, #999999 );
+	}
+	.um-member-actions a:hover,
+	.user-details .um-group-texts a {
+		color: var( --color-text, #444444 );
+	}
+	.um-groups-invites-users-wrapper {
+		.um-member-directory-header .um-member-directory-header-row .um-member-directory-search-line .um-do-search {
+			@include common.btn-pr;
+		}
+		.um-groups-members-list {
+			margin-top: 10px;
+		}
+	}
+
+	// pagination.
+	.um-members-pagination-box .um-members-pagi .pagi {
+		@include common.pagi;
+	}
+}
+
+// modal.
+.um-popup {
+	.um-groups-modal-head,
+	.um-groups-modal-body {
+		@include common.box;
+	}
+	.um-groups-modal-hide {
+		color: var( --color-light-text, #999999 );
+		&:hover {
+			color: var( --color-text, #444444 );
+		}
+	}
+	.um-groups-modal-name {
+		line-height: 40px;
+		a {
+			color: var( --color-text, #444444 );
+		}
+	}
+	.um-groups-modal-pic img {
+		height: 40px;
+		width: 40px;
+	}
+}

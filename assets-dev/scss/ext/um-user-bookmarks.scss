@@ -1,0 +1,79 @@
+/* um-user-bookmarks */
+
+@use '../common';
+
+div.um-profile .um-cover .um-user-bookmarks-button.um-button.um-alt {
+	@include common.btn-sc;
+}
+
+// folders.
+div.bookmarks-default {
+	.um-user-bookmarks-folder {
+		@include common.box;
+		.um-user-bookmarks-folder-name {
+			color: var( --color-text, #444444 );
+		}
+		.folder-info {
+			color: var( --color-light-text, #999999 );
+		}
+	}
+	.um-user-bookmarks-profile-add-folder-holder form.show {
+		background-color: var( --color-light-line, #eeeeee );
+		border-color: var( --color-light-line, #eeeeee );
+	}
+}
+
+// posts.
+div.um-user-bookmarked-list {
+	.um-user-bookmarks-post-content h3 a {
+		color: var( --color-text, #444444 );
+	}
+}
+
+// users.
+div.bookmarks-users {
+	.um-bookmarks-profile > a:first-of-type img {
+		display: block;
+	}
+	.um-bookmarks-profile-info > a:first-of-type {
+		color: var( --color-text, #444444 );
+	}
+}
+
+// modal.
+div.um-user-bookmarks-modal {
+	.um-user-bookmarks-modal-content {
+		background-color: var( --color-background, #ffffff );
+		border-color: var( --color-line, #dddddd );
+		color: var( --color-text, #444444 );
+	}
+	.um-user-bookmarks-modal-content a.um-user-bookmarks-cancel-btn {
+		color: var( --color-light-text, #999999 );
+	}
+	label.um-user-bookmarks-select-folder-label {
+		background-color: var( --color-field-background, #ffffff );
+		border-color: var( --color-light-line, #eeeeee );
+		color: var( --color-light-text, #999999 );
+		&:hover {
+			background-color: var( --color-light-line, #eeeeee );
+			border-color: var( --color-line, #dddddd );
+		}
+	}
+}
+
+// add folder.
+div.um_bookmarks_table {
+	input[type=text] {
+		@include common.field-size;
+		@include common.field-color;
+	}
+	label[for="um_user_bookmarks_access_type_checkbox"]:before {
+		background-color: var( --color-field-background, #ffffff );
+		border-color: var( --color-field-placeholder, #999999 );
+		color: var( --color-field-text, #666666 );
+	}
+	.um-modal-btn {
+		@include common.btn-pr;
+		padding: 0px 1em;
+	}
+}

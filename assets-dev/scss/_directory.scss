@@ -1,0 +1,64 @@
+/* member directory */
+
+@use 'common';
+
+div.um-directory {
+
+	// header.
+	.um-member-directory-search-line,
+	.um-member-directory-map-controls-half {
+		flex-grow: 1;
+	}
+
+	.um-member-directory-header {
+		color: var( --color-text, #444444 );
+		.um-member-directory-filters-a,
+		.um-member-directory-sorting-a {
+			@include common.link;
+		}
+		.um-member-directory-header-row {
+			.um-member-directory-nav-line .um-member-directory-view-type a.um-member-directory-view-type-a.um-tip-n[data-type] {
+				color: var( --color-active, #3ba1da );
+			}
+			.um-filtered-line .um-members-filter-tag {
+				background-color: var( --color-light-line, #eeeeee );
+			}
+		}
+	}
+
+	// member card.
+	.um-members-wrapper :is(.um-members.um-members-grid,.um-members.um-members-list) {
+		.um-member {
+			background-color: var( --color-background, #ffffff );
+			border-color: var( --color-line, #dddddd );
+
+			@include common.avatar;
+
+			a.um-button {
+				@include common.btn-size;
+			}
+
+			.um-member-card .um-member-meta-main .um-member-meta {
+				border-color: var( --color-light-line, #eeeeee );
+			}
+			.um-member-card,
+			.um-member-card :is(.um-members-follow-stats, .um-members-friend-stats) span,
+			.um-member-card .um-member-name a,
+			.um-member-card-container .um-member-card .um-member-card-content .um-member-card-header .um-member-name a,
+			.um-member-card-container .um-member-card .um-member-card-actions .um-member-cog .um-member-actions-a:hover {
+				color: var( --color-text, #444444 );
+			}
+			.um-member-card :is(.um-members-follow-stats, .um-members-friend-stats),
+			.um-member-card .um-member-tagline,
+			.um-member-card-container .um-member-card .um-member-card-content .um-member-tagline,
+			.um-member-card-container .um-member-card .um-member-card-actions .um-member-cog .um-member-actions-a {
+				color: var( --color-light-text, #999999 );
+			}
+		}
+	}
+
+	// pagination.
+	.um-members-pagination-box .um-members-pagi .pagi {
+		@include common.pagi;
+	}
+}

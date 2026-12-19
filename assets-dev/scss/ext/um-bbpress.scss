@@ -1,0 +1,11 @@
+/* um-bbpress */
+
+div.um {
+	.um-remove-favorite,
+	.um-remove-subscription {
+		color: var( --color-light-text, #999999 );
+		&:hover {
+			color: var( --color-text, #444444 );
+		}
+	}
+}

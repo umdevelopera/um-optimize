@@ -1,0 +1,85 @@
+/*
+ Plugin Name: Ultimate Member - Optimize and Color
+ Description: This styles are used to customize Ultimate Member colors.
+ Version: 1.4.0
+ Author: umdevelopera
+ Author URI: https://github.com/umdevelopera
+*/
+
+/*
+Available colors:
+	var( --color-active, #3ba1da );
+	var( --color-active-text, #ffffff )
+	var( --color-background, #ffffff )
+	var( --color-light-line, #eeeeee )
+	var( --color-line, #dddddd )
+	var( --color-light-text, #999999 )
+	var( --color-text, #444444 )
+	var( --color-link, #3ba1da )
+	var( --color-link-hover, #44b0ec )
+	var( --color-btn-pr, #3ba1da )
+	var( --color-btn-pr-border, #3ba1da )
+	var( --color-btn-pr-hover, #44b0ec )
+	var( --color-btn-pr-text, #ffffff )
+	var( --color-btn-sc, #eeeeee )
+	var( --color-btn-sc-border, #eeeeee )
+	var( --color-btn-sc-hover, #e5e5e5 )
+	var( --color-btn-sc-text, #666666 )
+	var( --color-field-background, #ffffff )
+	var( --color-field-border, #dddddd )
+	var( --color-field-label, #555555 )
+	var( --color-field-placeholder, #999999 )
+	var( --color-field-text, #666666 )
+	var( --color-menu-active, #3ba1da )
+	var( --color-menu-background, #444444 )
+	var( --color-menu-hover, #555555 )
+	var( --color-menu-text, #ffffff )
+	var( --color-btn-border-width, 0 )
+	var( --color-btn-border-radius, 4px )
+	var( --color-avatar-radius, 999px )
+*/
+
+// mixings.
+@use 'common';
+
+// elements.
+@use 'button';
+@use 'dropdown';
+@use 'fields';
+@use 'link';
+@use 'modal';
+@use 'search-form';
+
+// pages.
+@use 'account';
+@use 'directory';
+@use 'profile';
+
+// extensions.
+@use "ext/um-bbpress.scss";
+@use "ext/um-followers.scss";
+@use "ext/um-forumwp.scss";
+@use "ext/um-friends.scss";
+@use "ext/um-groups.scss";
+@use "ext/um-jobboardwp.scss";
+@use "ext/um-messaging.scss";
+@use "ext/um-mycred.scss";
+@use "ext/um-notes.scss";
+@use "ext/um-notifications.scss";
+@use "ext/um-profile-completeness.scss";
+@use "ext/um-reviews.scss";
+@use "ext/um-social-activity.scss";
+@use "ext/um-social-login.scss";
+@use "ext/um-user-bookmarks.scss";
+@use "ext/um-user-locations.scss";
+@use "ext/um-user-notes.scss";
+@use "ext/um-user-photos.scss";
+@use "ext/um-user-tags.scss";
+@use "ext/um-verified-users.scss";
+@use "ext/um-woocommerce.scss";
+
+div.um:not(.um-admin),
+div.um :is(h1, h2, h3, h4, h5, h6) {
+	background-color: var( --color-background, #ffffff );
+	color: var( --color-text, #444444 );
+}

@@ -42,20 +42,16 @@ class UM_Optimize {
 	 */
 	public function __construct() {
 
-		if ( UM()->is_ajax() ) {
-			$this->ajax();
-			$this->images();
-			$this->query();
-		} elseif ( UM()->is_request( 'admin' ) ) {
-			$this->admin();
-		} elseif ( ! is_admin() && ! is_login() ) {
-			$this->frontend();
-			$this->images();
-			$this->query();
-		}
-
-		// integrations.
+		$this->common();
 		$this->integrations();
+
+		if ( wp_doing_ajax() ) {
+			$this->ajax();
+		} elseif ( is_admin() ) {
+			$this->admin();
+		} elseif ( ! is_login() ) {
+			$this->frontend();
+		}
 
 		// Scheduled_events.
 		add_action( 'um_twicedaily_scheduled_events', array( $this, 'clear_files' ), 20 );
@@ -88,6 +84,19 @@ class UM_Optimize {
 	}
 
 	/**
+	 * Common functionslity.
+	 *
+	 * @return um_ext\um_optimize\common\Init
+	 */
+	public function common() {
+		if ( empty( UM()->classes['um_ext\um_optimize\common\Init'] ) ) {
+			require_once UM_OPTIMIZE_PATH . 'includes/common/class-init.php';
+			UM()->classes['um_ext\um_optimize\common\Init'] = new um_ext\um_optimize\common\Init();
+		}
+		return UM()->classes['um_ext\um_optimize\common\Init'];
+	}
+
+	/**
 	 * Front-end features.
 	 *
 	 * @return um_ext\um_optimize\frontend\Init
@@ -106,11 +115,7 @@ class UM_Optimize {
 	 * @return um_ext\um_optimize\common\Images
 	 */
 	public function images() {
-		if ( empty( UM()->classes['um_ext\um_optimize\common\Images'] ) ) {
-			require_once UM_OPTIMIZE_PATH . 'includes/common/class-images.php';
-			UM()->classes['um_ext\um_optimize\common\Images'] = new um_ext\um_optimize\common\Images();
-		}
-		return UM()->classes['um_ext\um_optimize\common\Images'];
+		return $this->common()->images();
 	}
 
 	/**
@@ -132,11 +137,7 @@ class UM_Optimize {
 	 * @return um_ext\um_optimize\common\Query
 	 */
 	public function query() {
-		if ( empty( UM()->classes['um_ext\um_optimize\common\Query'] ) ) {
-			require_once UM_OPTIMIZE_PATH . 'includes/common/class-query.php';
-			UM()->classes['um_ext\um_optimize\common\Query'] = new um_ext\um_optimize\common\Query();
-		}
-		return UM()->classes['um_ext\um_optimize\common\Query'];
+		return $this->common()->query();
 	}
 
 	/**

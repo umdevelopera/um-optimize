@@ -17,7 +17,7 @@ if ( class_exists( 'um_ext\um_optimize\common\Images' ) ) {
 /**
  * Class um_ext\um_optimize\common\Images
  *
- * Get an instance this way: UM()->Optimize()->images()
+ * Get an instance this way: UM()->Optimize()->common()->images()
  *
  * @package um_ext\um_optimize\common
  */
@@ -78,7 +78,7 @@ class Images {
 				$cache_time = $filetime;
 			}
 		}
-		return $cache_time;
+		return "t=$cache_time";
 	}
 
 	/**
