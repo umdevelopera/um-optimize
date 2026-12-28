@@ -20,14 +20,18 @@ div.um {
 	.um-followers-user {
 		border-color: var( --color-light-line, #eeeeee );
 		min-height: 80px;
-	}
-	.um-followers-user-photo {
-		top: 15px;
-	}
-	.um-followers-user-name a {
-		color: var( --color-text, #444444 );
-	}
-	.um-followers-user-span {
-		color: var( --color-light-text, #999999 );
+
+		.um-followers-user-photo {
+			top: 15px;
+		}
+		.um-followers-user-name a {
+			color: var( --color-text, #444444 );
+			&:hover {
+				color: var( --color-link-hover, #44b0ec );
+			}
+		}
+		.um-followers-user-span {
+			color: var( --color-light-text, #999999 );
+		}
 	}
 }

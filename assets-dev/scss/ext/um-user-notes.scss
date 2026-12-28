@@ -2,6 +2,16 @@
 
 @use '../common';
 
+// Profile.
+.um-profile-body.notes-add {
+	padding-left: 10px;
+	padding-right: 10px;
+	.um {
+		margin-bottom: 0 !important;
+	}
+}
+
+// Notes.
 div.um-notes-holder {
 	a:not(.button,.um-button,.um-modal-btn) {
 		@include common.link;
@@ -12,22 +22,35 @@ div.um-notes-holder {
 }
 
 // view.
-div.um_notes_modal_content {
+div.um-notes-modal .um_notes_modal_content {
+	@include common.box;
+
 	.um-notes-action-buttons button > i {
 		margin-right: 8px;
+	}
+	.um-modal-btn {
+		@include common.btn-size-modal;
 	}
 }
 
 // add-edit.
 :is(#um-user-notes-add,#um-user-notes-edit) {
-	.um_notes_image_label > span[data-add_photo] {
-		background-color: rgba(255,255,255,0.3);
+	#um_notes_clear_image,
+	.um_notes_image_label > span {
+		background-color: rgb( from var( --color-background, #ffffff ) r g b / 0.6 );
+		border-radius: unset;
+		border: unset;
 		color: var( --color-text, #444444 );
+		&:hover {
+			background-color: rgb( from var( --color-background, #ffffff ) r g b / 0.7 );
+		}
+	}
+	.um_notes_image_label > span[data-add_photo] {
 		padding: 1em;
 	}
-	#note_title,
-	select {
+	input[name="note_title"] {
 		@include common.field-color;
+		border: 1px solid var( --color-field-border, #dddddd ) !important;
 	}
 	.um_notes_author_date {
 		color: var( --color-light-text, #999999 );
@@ -36,17 +59,26 @@ div.um_notes_modal_content {
 	.um_notes_author_date a.user_profile_link {
 		color: var( --color-text, #444444 );
 	}
+
+	.um-field textarea[name="note_content"] {
+		@include common.field-color;
+	}
 	.wp-editor-container {
 		border: none;
-	}
-	.wp-editor-container > .mce-container {
-		border: 1px solid var( --color-line, #dddddd );
+
+		.mce-container {
+			border: 1px solid var( --color-line, #dddddd );
+		}
 	}
 	.um_note_read_more {
 		color: inherit;
 	}
-	button.um-modal-btn,
+
 	select.um-form-field {
+		@include common.field-color;
+		@include common.btn-size-modal;
+	}
+	button.um-modal-btn {
 		@include common.btn-size-modal;
 	}
 }

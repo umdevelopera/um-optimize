@@ -1,5 +1,11 @@
 /* um-verified-users */
 
-div .um-verified {
-	color: var( --color-active, #3ba1da ) !important;
+div.um {
+	.um-verified {
+		color: var( --color-active, #3ba1da ) !important;
+	}
+
+	.um-verified-info {
+		color: var( --color-light-text, #999999 );
+	}
 }

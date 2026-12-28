@@ -8,13 +8,13 @@
 
 /*
 Available colors:
-	var( --color-active, #3ba1da );
-	var( --color-active-text, #ffffff )
 	var( --color-background, #ffffff )
 	var( --color-light-line, #eeeeee )
 	var( --color-line, #dddddd )
 	var( --color-light-text, #999999 )
 	var( --color-text, #444444 )
+	var( --color-active, #3ba1da );
+	var( --color-active-text, #ffffff )
 	var( --color-link, #3ba1da )
 	var( --color-link-hover, #44b0ec )
 	var( --color-btn-pr, #3ba1da )
@@ -47,6 +47,7 @@ Available colors:
 @use 'dropdown';
 @use 'fields';
 @use 'link';
+@use 'misc';
 @use 'modal';
 @use 'search-form';
 
@@ -64,12 +65,12 @@ Available colors:
 @use "ext/um-jobboardwp.scss";
 @use "ext/um-messaging.scss";
 @use "ext/um-mycred.scss";
-@use "ext/um-notes.scss";
 @use "ext/um-notifications.scss";
 @use "ext/um-profile-completeness.scss";
 @use "ext/um-reviews.scss";
 @use "ext/um-social-activity.scss";
 @use "ext/um-social-login.scss";
+@use "ext/um-terms-conditions.scss";
 @use "ext/um-user-bookmarks.scss";
 @use "ext/um-user-locations.scss";
 @use "ext/um-user-notes.scss";
@@ -78,8 +79,12 @@ Available colors:
 @use "ext/um-verified-users.scss";
 @use "ext/um-woocommerce.scss";
 
-div.um:not(.um-admin),
-div.um :is(h1, h2, h3, h4, h5, h6) {
-	background-color: var( --color-background, #ffffff );
-	color: var( --color-text, #444444 );
+div.um:not(.um-admin) {
+	&,
+	:is(h1, h2, h3, h4, h5, h6, p) {
+		background-color: var( --color-background, #ffffff );
+		color: var( --color-text, #444444 );
+	}
+	@include common.avatar;
 }
+

@@ -1,26 +1,28 @@
 /* dropdown-menu */
 
-div.um-new-dropdown,
-div.um .um-dropdown {
+div:is(.um-new-dropdown,.um-dropdown) {
 	background-color: var( --color-background, #ffffff );
 	border-color: var( --color-line, #dddddd );
-
-	li:last-child a {
-		background-color: var( --color-background, #ffffff );
-		border-color: var( --color-line, #dddddd );
-	}
 
 	.um-dropdown-arr {
 		color: var( --color-line, #dddddd );
 	}
 
-	ul li a,
-	.um-dropdown-b li a {
-		color: var( --color-light-text, #999999 );
+	ul {
+		background-color: var( --color-background, #ffffff );
 	}
 
 	li:hover,
 	.um-dropdown-b li:hover {
 		background-color: var( --color-light-line, #eeeeee );
+	}
+
+	li:last-child a {
+		border-color: var( --color-line, #dddddd );
+	}
+
+	ul li a,
+	.um-dropdown-b li a {
+		color: var( --color-light-text, #999999 );
 	}
 }

@@ -35,6 +35,12 @@ div.um-modal {
 /* popup */
 div.um-popup {
 	@include common.box;
+	border: 1px solid var( --color-line, #dddddd );
+
+	div.um {
+		margin-bottom: 0 !important;
+	}
+
 	.um-popup-header {
 		border-color: var( --color-line, #dddddd );
 	}

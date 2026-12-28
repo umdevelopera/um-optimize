@@ -56,7 +56,16 @@ div.um-message-modal {
 	.um-message-textarea textarea.um_message_text {
 		@include common.field-color;
 	}
+
+	.um-message-emoji {
+		.um-message-emo,
+		.um-message-emolist {
+			background-color: var( --color-light-line, #eeeeee );
+		}
+	}
+
 	.um-message-send {
 		@include common.btn-pr;
+		color: var( --color-btn-pr-text, #ffffff ) !important;
 	}
 }

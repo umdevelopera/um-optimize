@@ -13,11 +13,15 @@ div.um-profile {
 			color: var( --color-light-text, #999999 );
 		}
 	}
+
+	.um-woo-grid-img a {
+		background-color: unset;
+	}
 }
 
 // account.
 div.um-account {
-	.um-account-tab .um-woo-form {
+	.um-woo-form {
 		table.shop_table {
 			border-spacing: 0;
 
@@ -28,6 +32,7 @@ div.um-account {
 			}
 			thead :is(td,th) {
 				background-color: var( --color-light-line, #eeeeee );
+				border-color: var( --color-line, #dddddd );
 			}
 
 			td.order-date time {
@@ -87,6 +92,40 @@ div.um-popup-order {
 
 // wishlist.
 #um_wishlist_tab_content {
+
+	.wishlist_table a.add_to_cart.button.alt:not(.yith-wcwl-themed-button-style) {
+		@include common.link;
+	}
+
+	.hidden-title-form button,
+	.yith-wcwl-wishlist-new .create-wishlist-button,
+	.wishlist_manage_table tfoot button.submit-wishlist-changes,
+	.yith-wcwl-wishlist-search-form button.wishlist-search-button {
+		@include common.btn-pr;
+	}
+
+	.wishlist-title a.show-title-form,
+	.hidden-title-form a.hide-title-form,
+	.wishlist_manage_table tfoot a.create-new-wishlist {
+		@include common.btn-sc;
+	}
+
+	table.shop_table.wishlist_table tr td {
+		@include common.box;
+	}
+
+	.wishlist_table thead tr th,
+	.wishlist_table tfoot td td {
+		background-color: var( --color-light-line, #eeeeee );
+		border-color: var( --color-line, #dddddd );
+	}
+	.widget_yith-wcwl-lists ul.dropdown li.current a,
+	.widget_yith-wcwl-lists ul.dropdown li a:hover,
+	.selectBox-dropdown-menu.selectBox-options li.selectBox-selected a,
+	.selectBox-dropdown-menu.selectBox-options li.selectBox-hover a {
+		background-color: var( --color-light-line, #eeeeee );
+	}
+
 	ul.wishlist_table.mobile {
 		padding: 0;
 	}

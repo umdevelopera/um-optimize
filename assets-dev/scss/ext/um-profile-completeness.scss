@@ -2,18 +2,19 @@
 
 @use '../common';
 
-div.um-completeness-editwrap,
-div.um-completeness-widget {
-	color: var( --color-text, #444444 );
-	a {
+div.um-completeness-widget,
+div.um-completeness-editwrap {
+	@include common.box;
+
+	a,
+	.um-completeness-edit {
 		color: var( --color-text, #444444 );
+		text-decoration: none;
 		&:hover {
 			color: var( --color-link-hover, #44b0ec );
 		}
 	}
-	.um-completeness-edit {
-		color: var( --color-text, #444444 );
-	}
+
 	.um-completeness-bar {
 		background-color: var( --color-light-line, #eeeeee );
 	}
@@ -22,5 +23,22 @@ div.um-completeness-widget {
 	}
 	.um-completeness-progress {
 		color: var( --color-active, #3ba1da ) !important;
+	}
+
+	.um-completeness-header {
+		color: var( --color-text, #444444 );
+	}
+	.um-completeness-complete strong {
+		color: var( --color-active, #3ba1da );
+	}
+	.um-completeness-save {
+		border-color: var( --color-light-line, #eeeeee );
+
+		.save {
+			@include common.btn-pr;
+		}
+		.skip {
+			@include common.btn-sc;
+		}
 	}
 }

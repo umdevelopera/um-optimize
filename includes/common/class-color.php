@@ -78,6 +78,7 @@ class Color {
 		'.um-groups-widget',
 		'.um-notes-holder',
 		'.um-notification-shortcode',
+		'.um-profile-body',
 		'.um-reviews-widget',
 		'.um-search-form',
 		'.um-user-bookmarks-modal',

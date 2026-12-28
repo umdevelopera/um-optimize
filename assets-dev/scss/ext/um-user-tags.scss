@@ -9,10 +9,13 @@ div.um .um-user-tags {
 		&:hover {
 			background-color: var( --color-line, #dddddd );
 		}
-	}
 
-	.um-user-tag a:hover {
-		color: var( --color-text, #444444 );
+		a {
+			color: var( --color-light-text, #999999 );
+			&:hover {
+				color: var( --color-text, #444444 );
+			}
+		}
 	}
 }
 

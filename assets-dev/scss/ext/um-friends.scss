@@ -10,11 +10,16 @@ div.um {
 	.um-friends-user {
 		border-color: var( --color-light-line, #eeeeee );
 		min-height: 80px;
-	}
-	.um-friends-user-photo {
-		top: 15px;
-	}
-	.um-friends-user .um-friends-user-name a {
-		color: var( --color-text, #444444 );
+
+		.um-friends-user-photo {
+			top: 15px;
+		}
+
+		.um-friends-user-name a {
+			color: var( --color-text, #444444 );
+			&:hover {
+				color: var( --color-link-hover, #44b0ec );
+			}
+		}
 	}
 }

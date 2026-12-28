@@ -3,10 +3,23 @@
 @use 'common';
 
 div.um-profile {
-	@include common.avatar;
 
 	// header.
 	.um-header {
+		@include common.avatar;
+
+		.um-profile-photo {
+			.um-profile-photo-img {
+				border: none !important;
+			}
+			img {
+				border: 5px solid var( --color-background, #ffffff );
+			}
+			.um-profile-photo-overlay {
+				border-radius: var( --color-avatar-radius, 999px ) !important;
+			}
+		}
+
 		.um-name a {
 			color: var( --color-text, #444444 );
 		}
@@ -59,15 +72,34 @@ div.um-profile {
 	}
 
 	// tabs.
+	.um-profile-body {
+		:is(.main,.posts,.comments) {
+			padding-left: 10px;
+			padding-right: 10px;
+		}
+		.um {
+			margin-bottom: 0 !important;
+		}
+	}
+
 	.um-profile-note,
-	.um-profile-note span,
-	.um-item-meta {
+	.um-profile-note span {
 		color: var( --color-light-text, #999999 );
 	}
+
 	.um-item {
 		border-color: var( --color-light-line, #eeeeee );
 		.um-item-link :is(a, i) {
 			color: var( --color-text, #444444 );
+		}
+	}
+	.um-item-img a {
+		border-color: var( --color-line, #dddddd );
+	}
+	.um-item-meta {
+		color: var( --color-light-text, #999999 );
+		a {
+			border-color: var( --color-light-line, #eeeeee );
 		}
 	}
 }

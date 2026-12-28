@@ -4,9 +4,10 @@
 
 div.um {
 	hr {
-		border-top-color: var( --color-line, #dddddd );
+		border-color: var( --color-line, #dddddd );
 	}
 
+	// text.
 	:is(.um-form,.um-field) {
 		.um-field-block {
 			color: var( --color-text, #444444 );
@@ -20,8 +21,8 @@ div.um {
 	}
 
 	// label.
+	.um-group-field label span,
 	.um-field-label {
-		border-color: var( --color-light-line, #eeeeee );
 		color: var( --color-field-label, #555555 );
 
 		.um-req,
@@ -32,24 +33,79 @@ div.um {
 			color: var( --color-text, #3ba1da );
 		}
 	}
+	&.um-viewing .um-field-label {
+		border-color: var( --color-light-line, #eeeeee );
+	}
 
 	// placeholder.
 	:is(.um-form,.um-field) ::placeholder,
+	:is(.um-form,.um-field) ::-webkit-calendar-picker-indicator,
 	:is(.um-form,.um-field) .select2-container--default .select2-selection--single .select2-selection__placeholder {
 		color: var( --color-field-placeholder, #999999 );
 	}
 
 	// input, select, textarea.
-	:is(.um-form,.um-field) {
-		input[type=search]:not(.select2-search__field),
-		input[type=tel],
-		input[type=text],
-		input[type=email],
-		input[type=number],
-		input[type=password],
+	:is(.um-form,.um-field,.um-group-field) {
+		input[type="tel"],
+		input[type="url"],
+		input[type="text"],
+		input[type="date"],
+		input[type="time"],
+		input[type="email"],
+		input[type="number"],
+		input[type="search"],
+		input[type="password"],
 		select,
 		textarea {
 			@include common.field-color;
+		}
+	}
+
+	// select2.
+	:is(.um-form,.um-field,.um-group-field) {
+		.select2.select2-container .select2-selection,
+		.select2-container.select2-container--open .select2-dropdown {
+			@include common.field-color;
+		}
+		.select2.select2-container .select2-selection .select2-selection__arrow:before,
+		.select2-container--default .select2-selection--single .select2-selection__clear,
+		.select2-container--default .select2-selection--multiple .select2-selection__clear {
+			color: var( --color-field-placeholder, #999999 );
+		}
+		.select2-container.select2-container--open .select2-dropdown .select2-results li,
+		.select2-container--default .select2-selection--single .select2-selection__rendered {
+			color: var( --color-field-text, #666666 ) !important;
+		}
+
+		// select search.
+		.select2-container--default .select2-search--dropdown .select2-search__field {
+			background-color: color-mix( var( --color-field-background ) 85%, var( --color-field-text ) 15% ) !important;
+			&:focus {
+				outline: 1px solid var( --color-field-border, #dddddd );
+			}
+		}
+
+		// select option.
+		.select2-dropdown .select2-results li.select2-results__option {
+			&[aria-selected="true"],
+			&.select2-results__option--highlighted {
+				background-color: color-mix( var( --color-field-background ) 80%, var( --color-field-text ) 20% );
+			}
+		}
+
+		// multi-select option.
+		.select2-container--default .select2-selection--multiple {
+			.select2-selection__choice {
+				background-color: color-mix( var( --color-field-background ) 80%, var( --color-field-text ) 20% );
+				border-color: var( --color-field-border, #dddddd );
+				color: var( --color-field-text, #666666 );
+			}
+			.select2-selection__choice__remove {
+				color: var( --color-field-placeholder, #999999 );
+				&:hover {
+					color: var( --color-field-text, #666666 );
+				}
+			}
 		}
 	}
 
@@ -77,60 +133,19 @@ div.um {
 		}
 	}
 
-	// select2.
-	:is(.um-form,.um-field) {
-		.select2.select2-container .select2-selection,
-		.select2-container.select2-container--open .select2-dropdown {
-			@include common.field-color;
-		}
-		.select2.select2-container .select2-selection .select2-selection__arrow:before,
-		.select2-container--default .select2-selection--single .select2-selection__clear,
-		.select2-container--default .select2-selection--multiple .select2-selection__clear {
-			color: var( --color-field-placeholder, #999999 );
-		}
-		.select2-container.select2-container--open .select2-dropdown .select2-results li,
-		.select2-container--default .select2-selection--single .select2-selection__rendered {
-			color: var( --color-field-text, #666666 ) !important;
-		}
-
-		// select search.
-		.select2-container--default .select2-search--dropdown .select2-search__field {
-			border-color: var( --color-field-border, #dddddd ) !important;
-			&:focus {
-				outline: 1px solid var( --color-field-border, #dddddd );
-			}
-		}
-
-		// select option.
-		.select2-dropdown .select2-results li.select2-results__option {
-			&[aria-selected="true"],
-			&.select2-results__option--highlighted {
-				background-color: color-mix( var( --color-field-background ) 85%, var( --color-field-text ) 15% );
-			}
-		}
-
-		// multi-select option.
-		.select2-container--default .select2-selection--multiple {
-			.select2-selection__choice {
-				background-color: color-mix( var( --color-field-background ) 85%, var( --color-field-text ) 15% );
-				border-color: var( --color-field-border, #dddddd );
-				color: var( --color-field-text, #666666 );
-			}
-			.select2-selection__choice__remove {
-				color: var( --color-field-placeholder, #999999 );
-				&:hover {
-					color: var( --color-field-text, #666666 );
-				}
-			}
-		}
-	}
-
 	// File Upload and Image Upload.
 	.um-field {
+		.um-photo a {
+			border-color: var( --color-light-line, #eeeeee );
+		}
+
 		.um-single-fileinfo span.filename {
 			color: var( --color-field-text, #666666 );
 		}
+
 		:is(.um-single-image-preview,.um-single-file-preview) a.cancel {
+			background-color: var( --color-line, #dddddd );
+
 			&:hover {
 				opacity: 1;
 			}
@@ -149,7 +164,7 @@ div.um {
 		.ui-slider-range.ui-widget-header {
 			background-color: var( --color-active, #3ba1da );
 			border-color: var( --color-active, #3ba1da ) !important;
-			margin: 0px;
+			margin: 0;
 		}
 	}
 	.ui-state-default,

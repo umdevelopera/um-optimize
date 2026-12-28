@@ -2,14 +2,35 @@
 
 @use '../common';
 
+// profile.
+.um-user-bookmarks,
+.um-profile-body.bookmarks-all,
+.um-profile-body.bookmarks-users,
+.um-user-bookmarks-edit-folder-form {
+	padding-left: 10px;
+	padding-right: 10px;
+}
+
+// profile cover button.
 div.um-profile .um-cover .um-user-bookmarks-button.um-button.um-alt {
 	@include common.btn-sc;
 }
 
 // folders.
-div.bookmarks-default {
+div.um-profile-body.bookmarks-default {
+	@include common.box;
+	padding: 15px 0;
+
+	a {
+		@include common.link;
+	}
+	hr {
+		border-color: var(--color-line, #dddddd);
+	}
+
 	.um-user-bookmarks-folder {
 		@include common.box;
+
 		.um-user-bookmarks-folder-name {
 			color: var( --color-text, #444444 );
 		}
@@ -17,10 +38,65 @@ div.bookmarks-default {
 			color: var( --color-light-text, #999999 );
 		}
 	}
+
 	.um-user-bookmarks-profile-add-folder-holder form.show {
 		background-color: var( --color-light-line, #eeeeee );
 		border-color: var( --color-light-line, #eeeeee );
 	}
+
+	header .um-trigger-menu-on-click {
+		text-align: center;
+		width: 5%;
+	}
+
+	.um-user-bookmarks-edit-folder-form {
+		padding-left: 10px;
+		padding-right: 10px;
+
+		.um-form-field {
+			@include common.field-color;
+		}
+
+		label[for="um_user_bookmarks_access_type_checkbox"]:before {
+			background-color: var( --color-field-background, #ffffff );
+			border-color: var( --color-field-placeholder, #999999 );
+			color: var( --color-field-text, #666666 );
+		}
+
+		.um-modal-btn {
+			@include common.btn-pr;
+			padding: 0 1em;
+		}
+	}
+}
+
+// add folder.
+.um-user-bookmarks-profile-add-folder-holder {
+	#um-bookmarks-profile-add-folder {
+		@include common.btn-sc;
+	}
+
+	.um_bookmarks_table {
+		input[type=text] {
+			@include common.field-size;
+			@include common.field-color;
+		}
+
+		.um_bookmarks_td:has(#um_user_bookmarks_access_type_checkbox){
+			vertical-align: initial !important;
+		}
+		label[for="um_user_bookmarks_access_type_checkbox"]:before {
+			background-color: var( --color-field-background, #ffffff );
+			border-color: var( --color-field-placeholder, #999999 );
+			color: var( --color-field-text, #666666 );
+		}
+
+		.um-modal-btn {
+			@include common.btn-pr;
+			padding: 0px 1em;
+		}
+	}
+
 }
 
 // posts.
@@ -33,6 +109,7 @@ div.um-user-bookmarked-list {
 // users.
 div.bookmarks-users {
 	.um-bookmarks-profile > a:first-of-type img {
+		border-radius: var( --color-avatar-radius, 999px ) !important;
 		display: block;
 	}
 	.um-bookmarks-profile-info > a:first-of-type {
@@ -58,22 +135,5 @@ div.um-user-bookmarks-modal {
 			background-color: var( --color-light-line, #eeeeee );
 			border-color: var( --color-line, #dddddd );
 		}
-	}
-}
-
-// add folder.
-div.um_bookmarks_table {
-	input[type=text] {
-		@include common.field-size;
-		@include common.field-color;
-	}
-	label[for="um_user_bookmarks_access_type_checkbox"]:before {
-		background-color: var( --color-field-background, #ffffff );
-		border-color: var( --color-field-placeholder, #999999 );
-		color: var( --color-field-text, #666666 );
-	}
-	.um-modal-btn {
-		@include common.btn-pr;
-		padding: 0px 1em;
 	}
 }

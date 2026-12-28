@@ -5,15 +5,14 @@ const rename   = require( 'gulp-rename' );
 const uglify   = require( 'gulp-uglify' );
 
 function compileScripts( done ) {
-  const { gulpEsbuild } = require('gulp-esbuild');
+  const { gulpEsbuild } = require( 'gulp-esbuild' );
   gulp.src(['*.ts'])
     .pipe( gulpEsbuild({
-      entryPoints: ['assets-dev/ts/*.ts'],
-      outbase: 'assets-dev/ts',
-      charset: 'utf8',
-			legalComments: 'inline',
-      target: ['es2022']
-    }) )
+			entryPoints: ['assets-dev/ts/*.ts'],
+			outbase: 'assets-dev/ts',
+			charset: 'utf8',
+			target: ['es2022']
+		}))
 		.pipe( gulp.dest( 'assets/js' ) )
 		.pipe( uglify() )
 		.pipe( rename({ suffix: '.min' }) )
@@ -34,4 +33,7 @@ function compileStyles( done ) {
 gulp.task( 'scripts', compileScripts );
 gulp.task( 'styles', compileStyles );
 
-exports.default = gulp.series( compileScripts, compileStyles );
+exports.default = function() {
+  gulp.watch( 'assets-dev/ts/*.ts', compileScripts );
+  gulp.watch( 'assets-dev/scss/**/*.scss', compileStyles );
+};

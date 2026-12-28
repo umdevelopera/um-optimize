@@ -2,6 +2,12 @@
 
 @use '../common';
 
+// profile.
+.um-profile-body.photos {
+	padding-left: 10px;
+	padding-right: 10px;
+}
+
 // albums.
 div.um-user-photos-albums {
 	.um-user-photos-album {
@@ -22,11 +28,11 @@ div.um-user-photos-albums {
 		}
 	}
 	.um-user-photos-image-block .um-user-photos-image-block-buttons a {
-		background-color: rgb( 0 0 0 / 3% );
+		background-color: rgb( 0 0 0 / 50% );
 		color: white;
 
 		&:hover {
-			background-color: rgb( 255 255 255 / 6% );
+			background-color: rgb( 255 255 255 / 50% );
 			color: black;
 		}
 	}
@@ -36,6 +42,7 @@ div.um-user-photos-albums {
 div.um-user-photos-modal {
 	.um-user-photos-modal-body {
 		@include common.box;
+		border: 1px solid var( --color-line, #dddddd );
 
 		.um-user-photos-modal-head {
 			border-bottom: 1px solid var( --color-line, #dddddd );
@@ -45,10 +52,14 @@ div.um-user-photos-modal {
 				text-decoration: none;
 			}
 		}
+
+		.um-user-photos-modal-content {
+			margin-bottom: unset !important;
+		}
 	}
 
 	.um-user-photos-like-list-item {
-		margin: 0 0 10px;
+		margin-bottom: 10px;
 
 		a {
 			color: var( --color-text, #444444 );
@@ -62,13 +73,6 @@ div.um-user-photos-modal {
 		}
 	}
 
-	.um-modal-btn.alt {
-		@include common.btn-sc;
-	}
-	.um-modal-btn:not(.alt) {
-		@include common.btn-pr;
-	}
-
 	.um-user-photos-modal-footer :is(select,.um-modal-btn) {
 		@include common.btn-size-modal;
 	}
@@ -80,6 +84,7 @@ div.imgs-grid-modal .modal-caption {
 	padding-top: 0;
 
 	div.um-user-photos-widget {
+		border: 1px solid var( --color-line, #dddddd );
 		margin-top: 0;
 
 		@include common.avatar;
@@ -90,6 +95,8 @@ div.imgs-grid-modal .modal-caption {
 
 		:is(.um-user-photos-head, .um-user-photos-body, .um-user-photos-foot, .um-user-photos-comments, .um-user-photos-disp) {
 			@include common.box;
+			border-left: unset;
+			border-right: unset;
 		}
 
 		.um-user-photos-head {
@@ -106,7 +113,7 @@ div.imgs-grid-modal .modal-caption {
 				border-top: 1px solid var( --color-light-line, #eeeeee );
 				padding: 0 15px;
 
-				.um-user-photos-bodyinner-txt > * {
+				.um-user-photos-bodyinner-txt:not(:empty) {
 					margin: 5px 0;
 				}
 			}
@@ -117,6 +124,8 @@ div.imgs-grid-modal .modal-caption {
 		}
 
 		.um-user-photos-foot {
+			padding: 5px 0;
+
 			.um-user-photos-actions {
 				a {
 					height: auto;
@@ -193,7 +202,7 @@ div.ultimatemember_albums {
 		top: -50px;
 	}
 	.um-pagi {
-		margin-top: 10px;
+		margin: 10px 0;
 		.pagi {
 			@include common.pagi;
 		}

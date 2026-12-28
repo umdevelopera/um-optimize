@@ -1,0 +1,7 @@
+/* um-terms-conditions */
+
+@use '../common';
+
+div.um-terms-conditions-post-content {
+	@include common.box;
+}

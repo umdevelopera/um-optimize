@@ -27,15 +27,20 @@ div.um-directory {
 	}
 
 	// member card.
-	.um-members-wrapper :is(.um-members.um-members-grid,.um-members.um-members-list) {
+	.um-members-wrapper .um-members:is(.um-members-grid,.um-members-list) {
 		.um-member {
 			background-color: var( --color-background, #ffffff );
 			border-color: var( --color-line, #dddddd );
 
 			@include common.avatar;
 
-			a.um-button {
+			a.um-button,
+			a.um-button.um-alt.um-edit-profile-btn {
 				@include common.btn-size;
+			}
+
+			.um-member-cover {
+				background: none;
 			}
 
 			.um-member-card .um-member-meta-main .um-member-meta {
@@ -60,5 +65,8 @@ div.um-directory {
 	// pagination.
 	.um-members-pagination-box .um-members-pagi .pagi {
 		@include common.pagi;
+		&.current:hover {
+			color: var( --color-active-text, #ffffff ) !important;
+		}
 	}
 }

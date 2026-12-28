@@ -11,32 +11,45 @@
 	&:hover {
 		color: var( --color-link-hover, #44b0ec );
 	}
+	ins {
+		text-decoration: none;
+	}
 }
 
 @mixin btn-pr {
 	background-color: var( --color-btn-pr, #3ba1da );
 	border-radius: var( --color-btn-border-radius, 4px ) !important;
-	border: solid var( --color-btn-border-width, 0 ) var( --color-btn-pr-border, #3ba1da ) !important;
+	border: var( --color-btn-border-width, 0 ) solid var( --color-btn-pr-border, #3ba1da ) !important;
 	color: var( --color-btn-pr-text, #ffffff );
-	&:hover {
+	&:is(:focus,:hover,.um-disabled:hover) {
 		background-color: var( --color-btn-pr-hover, #44b0ec );
 		color: var( --color-btn-pr-text, #ffffff );
+	}
+	&:before {
+		color: inherit;
 	}
 }
 @mixin btn-sc {
 	background-color: var( --color-btn-sc, #eeeeee );
 	border-radius: var( --color-btn-border-radius, 4px ) !important;
-	border: solid var( --color-btn-border-width, 0 ) var( --color-btn-sc-border, #eeeeee ) !important;
+	border: var( --color-btn-border-width, 0 ) solid var( --color-btn-sc-border, #eeeeee ) !important;
 	color: var( --color-btn-sc-text, #666666 );
-	&:hover {
+	&:is(:focus,:hover) {
 		background-color: var( --color-btn-sc-hover, #e5e5e5 );
 		color: var( --color-btn-sc-text, #666666 );
+	}
+	&:before {
+		color: inherit;
 	}
 }
 @mixin btn-size {
 	font-size: 14px;
-	min-height: 36px;
+	min-height: 38px;
 	padding: 10px 14px !important;
+	i,
+	&:before {
+		font-size: 16px;
+	}
 }
 @mixin btn-size-modal {
 	display: inline-block;
@@ -50,9 +63,17 @@
 	background-color: var( --color-field-background, #ffffff ) !important;
 	border-color: var( --color-field-border, #dddddd ) !important;
 	color: var( --color-field-text, #666666 ) !important;
-	&:focus {
+	&:focus,
+	&:hover {
+		background-color: color-mix( var( --color-field-background, #ffffff ) 80%, var( --color-field-text, #666666 ) 20% ) !important;
 		border-color: var( --color-field-border, #dddddd ) !important;
+	}
+	&:focus {
 		outline: 1px solid  var( --color-field-border, #dddddd ) !important;
+		outline-offset: unset;
+	}
+	&:focus-visible {
+		box-shadow: unset;
 	}
 	&::placeholder {
 		color: var( --color-field-placeholder, #999999 );
@@ -75,13 +96,21 @@
 	&.current {
 		background-color: var( --color-active, #3ba1da );
 		color: var( --color-active-text, #ffffff ) !important;
+		&:hover {
+			color: var( --color-active-text, #ffffff ) !important;
+		}
 	}
 }
 
 // Profile photo rounding.
 @mixin avatar {
-	a:has(> img.um-avatar.avatar),
+	a:has(> img.um-avatar.avatar) {
+		background: none;
+		border: none;
+		border-radius: 0 !important;
+	}
 	img.um-avatar.avatar {
+		border-color: var( --color-background, #ffffff );
 		border-radius: var( --color-avatar-radius, 999px ) !important;
 	}
 }

@@ -2,6 +2,12 @@
 
 @use '../common';
 
+// profile.
+.um-profile-body.groups_list {
+	padding-left: 10px;
+	padding-right: 10px;
+}
+
 // group directory filters.
 div#um-groups-filters {
 	ul.filters {
@@ -26,6 +32,20 @@ div#um-groups-filters {
 	}
 }
 
+// group directory search form.
+.um-groups-directory-header form.um-group-form {
+	input[type="text"] {
+		font-family: inherit;
+		padding-left: 12px;
+		&::placeholder {
+			font-family: inherit;
+		}
+	}
+	.um-button {
+		font-family: inherit;
+	}
+}
+
 // groups directory.
 div.um-groups-directory {
 	.um-group-item {
@@ -42,11 +62,12 @@ div.um-groups-directory {
 
 // single group.
 div.um-groups-single {
-	@include common.avatar;
 
 	// header.
 	.um-member-directory-header {
 		color: var( --color-text, #444444 );
+		padding: 0 0.5em;
+
 		.um-member-directory-filters-a,
 		.um-member-directory-sorting-a {
 			color: var( --color-link, #3ba1da );
@@ -64,7 +85,10 @@ div.um-groups-single {
 		color: var( --color-text, #444444 );
 	}
 	ul.um-groups-single-subtabs {
+		border-bottom: 1px dashed var( --color-light-line, #eeeeee );
 		margin-bottom: 10px;
+		padding-bottom: 10px;
+
 		li a {
 			color: var( --color-text, #444444 );
 		}
@@ -73,76 +97,22 @@ div.um-groups-single {
 		}
 	}
 
-	/* discussions */
-	.um-groups-widget {
-		.um-groups-head,
-		.um-groups-body,
-		.um-groups-foot,
-		.um-groups-disp,
-		.um-groups-comments,
-		.um-groups-dialog,
-		.um-groups-dialog span.sep,
-		.um-groups-editc-d {
-			@include common.box;
-		}
-		.um-groups-head,
-		.um-groups-foot {
-			box-shadow: inset 0px 0px 99px rgb( 0 0 0 / 3% );
-		}
-		a:not(.button,.um-button,.um-modal-btn) {
-			@include common.link;
-		}
-		.um-groups-actions a {
-			height: auto;
-		}
-		.um-groups-disp span.um-groups-disp-span,
-		.um-groups-editc a,
-		.um-groups-comment-hide,
-		.um-groups-join,
-		.upload {
-			color: var( --color-light-text, #999999 );
-		}
-		.um-groups-ticon,
-		.um-groups-actions :is(a, i),
-		.um-groups-author-meta span.um-groups-metadata,
-		.um-groups-author-meta span.um-groups-metadata *,
-		.um-groups-comment-meta a.um-groups-comment-permalink {
-			color: var( --color-light-text, #999999 ) !important;
-		}
-		.um-groups-bodyinner-txt,
-		.um-groups-comment-text,
-		.um-groups-comment-hide:hover,
-		.upload:hover {
-			color: var( --color-text, #444444 );
-		}
-		.um-groups-dialog a,
-		.um-groups-ticon:hover,
-		.um-groups-actions :is(a:hover, a:hover i) {
-			color: var( --color-text, #444444 ) !important;
-		}
-
-		// dropdown-menu.
-		.um-groups-dialog,
-		.um-groups-comment-meta .um-groups-editc-d {
-			background-color: var( --color-background, #ffffff );
-			border: 1px solid var( --color-light-line, #eeeeee );
-			a:hover {
-				background-color: var( --color-light-line, #eeeeee );
-				color: var( --color-text, #444444 );
-			}
-		}
-	}
-
 	// members and invites.
-	.um-member-actions a,
-	.um-group-texts ul li,
-	.um-group-buttons a.um-group-button {
+	.um-group-texts ul li {
 		color: var( --color-light-text, #999999 );
 	}
-	.um-member-actions a:hover,
 	.user-details .um-group-texts a {
 		color: var( --color-text, #444444 );
 	}
+
+	.um-member-actions a,
+	.um-group-buttons a.um-group-button {
+		color: var( --color-light-text, #999999 );
+		&:hover {
+			color: var( --color-text, #444444 );
+		}
+	}
+
 	.um-groups-invites-users-wrapper {
 		.um-member-directory-header .um-member-directory-header-row .um-member-directory-search-line .um-do-search {
 			@include common.btn-pr;
@@ -158,10 +128,128 @@ div.um-groups-single {
 	}
 }
 
+// discussions.
+.um-groups-widget {
+	@include common.avatar;
+
+	.um-groups-head,
+	.um-groups-body,
+	.um-groups-foot,
+	.um-groups-disp,
+	.um-groups-comments,
+	.um-groups-dialog,
+	.um-groups-editc-d {
+		@include common.box;
+	}
+
+	.um-groups-head,
+	.um-groups-foot.status {
+		background-color: color-mix( var( --color-background, #ffffff ) 50%, var( --color-line, #dddddd ) 50% );
+	}
+
+	.um-groups-bodyinner-photo {
+		background: unset;
+	}
+
+	.um-groups-preview {
+		border-color: var( --color-line, #dddddd );
+		.um-groups-img-remove {
+			background-color: rgb( 0 0 0 / 50% );
+			color: white;
+			border-radius: 22px;
+			height: 22px;
+			width: 22px;
+			text-align: center;
+		}
+	}
+
+	a:not(.button,.um-button,.um-modal-btn) {
+		@include common.link;
+	}
+	.um-groups-actions a {
+		height: auto;
+	}
+	.um-groups-disp span.um-groups-disp-span,
+	.um-groups-editc a,
+	.um-groups-comment-hide,
+	.um-groups-join {
+		color: var( --color-light-text, #999999 );
+	}
+	.um-groups-ticon,
+	.um-groups-actions :is(a, i),
+	.um-groups-author-meta span.um-groups-metadata,
+	.um-groups-author-meta span.um-groups-metadata *,
+	.um-groups-comment-meta a.um-groups-comment-permalink {
+		color: var( --color-light-text, #999999 ) !important;
+	}
+	.um-groups-bodyinner-txt,
+	.um-groups-comment-text,
+	.um-groups-comment-hide:hover {
+		color: var( --color-text, #444444 );
+	}
+	.um-groups-dialog a,
+	.um-groups-ticon:hover,
+	.um-groups-actions :is(a:hover, a:hover i) {
+		color: var( --color-text, #444444 ) !important;
+	}
+
+	div.upload {
+		color: var( --color-light-text, #999999 );
+		&:hover {
+			background-color: var( --color-light-line, #eeeeee ) !important;
+			color: var( --color-text, #444444 );
+		}
+	}
+
+	.um-groups-comments {
+		.um-groups-comment-area .um-groups-comment-box textarea.um-groups-comment-textarea {
+			@include common.field-color;
+			display: block;
+		}
+
+		.um-groups-comment-child {
+			border-color: var( --color-light-line, #eeeeee );
+			.um-groups-commentl.highlighted {
+				border-color: var( --color-active, #3ba1da );
+			}
+		}
+
+		.um-groups-editc a,
+		.um-groups-comment-likes a {
+			color: var( --color-light-text, #999999 );
+			&:hover {
+				color: var( --color-text, #444444 );
+			}
+		}
+	}
+
+	// dropdown-menu.
+	.um-groups-dialog,
+	.um-groups-comment-meta .um-groups-editc-d {
+		background-color: var( --color-background, #ffffff );
+		border: 1px solid var( --color-light-line, #eeeeee );
+
+		a {
+			color: var( --color-text, #444444 ) !important;
+			&:hover {
+				background-color: var( --color-light-line, #eeeeee );
+				color: var( --color-text, #444444 );
+			}
+		}
+
+		span.sep {
+			border-color: var( --color-light-line, #eeeeee );
+			&:first-child,
+			&:last-child {
+				display: none;
+			}
+		}
+	}
+}
+
 // modal.
 .um-popup {
-	.um-groups-modal-head,
-	.um-groups-modal-body {
+	.um-groups-modal-head {
 		@include common.box;
 	}
 	.um-groups-modal-hide {
@@ -170,14 +258,49 @@ div.um-groups-single {
 			color: var( --color-text, #444444 );
 		}
 	}
+
+	.um-groups-modal-pic img {
+		border-radius: var( --color-avatar-radius, 999px ) !important;
+		height: 40px;
+		width: 40px;
+	}
+
 	.um-groups-modal-name {
 		line-height: 40px;
 		a {
-			color: var( --color-text, #444444 );
+			color: var( --color-light-text, #999999 );
+			&:hover {
+				color: var( --color-text, #444444 );
+			}
 		}
 	}
-	.um-groups-modal-pic img {
-		height: 40px;
-		width: 40px;
+}
+
+// create or edit form.
+.um-group-tab-content__settings form {
+	padding-left: 10px;
+	padding-right: 10px;
+}
+.um-group-fields {
+	.um-group-field:has(input[type="submit"]) {
+		text-align: center;
+		input.um-button {
+			@include common.btn-size-modal;
+		}
+	}
+}
+
+// comments shortcode.
+.ultimatemember_group_comments {
+	@include common.box;
+	@include common.avatar;
+
+	.um-groups-comment-area > .um-groups-right {
+		padding-right: 0;
+	}
+	.um-button {
+		@include common.btn-pr;
+		font-size: 12px;
+		padding: 12px 15px !important;
 	}
 }

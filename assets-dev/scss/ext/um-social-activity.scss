@@ -2,6 +2,14 @@
 
 @use '../common';
 
+// profile.
+div.um .um-profile-body.activity.activity-default,
+div.um.um-activity {
+	max-width: unset;
+	padding: 0 10px 25px;
+}
+
+// activity form or post.
 div.um-activity-widget {
 	@include common.avatar;
 
@@ -10,23 +18,38 @@ div.um-activity-widget {
 	.um-activity-foot,
 	.um-activity-disp,
 	.um-activity-dialog,
-	.um-activity-dialog span.sep,
 	.um-activity-comments,
 	.um-activity-editc-d {
 		@include common.box;
 	}
+
 	.um-activity-head,
-	.um-activity-foot {
-		box-shadow: inset 0px 0px 99px rgb( 0 0 0 / 3% );
+	.um-activity-foot.status {
+		background-color: color-mix( var( --color-background, #ffffff ) 50%, var( --color-line, #dddddd ) 50% );
 	}
+
 	.um-activity-bodyinner-txt span.post-meta {
 		background-color: var( --color-background, #ffffff );
 		border-color: var( --color-line, #dddddd );
 		box-shadow: inset 0px 0px 99px rgba(0,0,0,0.03);
 	}
+
+	.um-activity-bodyinner-photo {
+		background: unset;
+	}
+
 	.um-activity-preview {
 		border-color: var( --color-line, #dddddd );
+		.um-activity-img-remove {
+			background-color: rgb( 0 0 0 / 50% );
+			color: white;
+			border-radius: 22px;
+			height: 22px;
+			width: 22px;
+			text-align: center;
+		}
 	}
+
 	.um-activity-disp {
 		margin: 0;
 		padding: 5px 15px;
@@ -36,10 +59,8 @@ div.um-activity-widget {
 	}
 	.um-activity-author-url i,
 	.um-activity-disp span.um-activity-disp-span,
-	.um-activity-editc a,
 	.um-activity-comment-hide,
-	.um-activity-join,
-	.upload {
+	.um-activity-join {
 		color: var( --color-light-text, #999999 );
 	}
 	.um-activity-ticon,
@@ -50,15 +71,39 @@ div.um-activity-widget {
 	}
 	.um-activity-bodyinner-txt,
 	.um-activity-comment-text,
-	.um-activity-comment-hide:hover,
-	.upload:hover {
+	.um-activity-comment-hide:hover {
 		color: var( --color-text, #444444 );
 	}
-	.um-activity-dialog a,
 	.um-activity-ticon:hover,
 	.um-activity-bodyinner-txt .post-meta :is(a, span),
 	.um-activity-actions :is(a:hover, a:hover i) {
 		color: var( --color-text, #444444 ) !important;
+	}
+
+	div.upload {
+		color: var( --color-light-text, #999999 );
+		&:hover {
+			background-color: var( --color-light-line, #eeeeee ) !important;
+			color: var( --color-text, #444444 );
+		}
+	}
+
+	.um-activity-comments {
+		.um-activity-comment-area .um-activity-comment-box textarea.um-activity-comment-textarea {
+			@include common.field-color;
+		}
+
+		.um-activity-comment-child {
+			border-color: var( --color-light-line, #eeeeee );
+		}
+
+		.um-activity-editc a,
+		.um-activity-comment-likes a {
+			color: var( --color-light-text, #999999 );
+			&:hover {
+				color: var( --color-text, #444444 );
+			}
+		}
 	}
 
 	// dropdown-menu.
@@ -66,33 +111,50 @@ div.um-activity-widget {
 	.um-activity-comment-meta .um-activity-editc-d {
 		background-color: var( --color-background, #ffffff );
 		border: 1px solid var( --color-light-line, #eeeeee );
-		a:hover {
-			background-color: var( --color-light-line, #eeeeee );
+
+		a {
+			color: var( --color-text, #444444 ) !important;
+			&:hover {
+				background-color: var( --color-light-line, #eeeeee );
+				color: var( --color-text, #444444 );
+			}
+		}
+
+		span.sep {
+			border-color: var( --color-light-line, #eeeeee );
+			&:first-child,
+			&:last-child {
+				display: none;
+			}
+		}
+	}
+}
+
+// modal.
+.um-popup {
+	.um-activity-modal-head {
+		@include common.box;
+	}
+	.um-activity-modal-hide {
+		color: var( --color-light-text, #999999 );
+		&:hover {
 			color: var( --color-text, #444444 );
 		}
 	}
-	.um-activity-dialog span.sep:first-child {
-		display: none;
+
+	.um-activity-modal-pic img {
+		border-radius: var( --color-avatar-radius, 999px ) !important;
+		height: 40px;
+		width: 40px;
 	}
-}
 
-
-// modal.
-div.um-activity-modal-head {
-	background-color: var( --color-background, #ffffff );
-	color: var( --color-text, #444444 );
-}
-a.um-activity-modal-hide {
-	color: var( --color-light-text, #999999 );
-}
-a.um-activity-modal-hide:hover,
-div.um-activity-modal-name a {
-	color: var( --color-text, #444444 );
-}
-div.um-activity-modal-pic img {
-	height: 40px;
-	width: 40px;
-}
-div.um-activity-modal-name {
-	line-height: 40px;
+	.um-activity-modal-name {
+		line-height: 40px;
+		a {
+			color: var( --color-light-text, #999999 );
+			&:hover {
+				color: var( --color-text, #444444 );
+			}
+		}
+	}
 }

@@ -4,7 +4,7 @@
 
 div.um {
 	// primary button.
-	input.um-button:not(.um-alt),
+	input[type="submit"].um-button:not(.um-alt),
 	.um-button:not(.um-alt),
 	.um-button:not(.um-alt).um-disabled:is(:active,:focus),
 	.um-modal-btn:not(.alt) {
@@ -13,13 +13,10 @@ div.um {
 
 	// secondary button.
 	a.button,
-	input[type=submit].um-button.um-alt,
+	input[type="submit"].um-button.um-alt,
 	.um-button.um-alt,
 	.um-field.um-field-export_data a.um-request-button,
 	.um-modal-btn.alt {
 		@include common.btn-sc;
-		&:before {
-			color: inherit;
-		}
 	}
 }
